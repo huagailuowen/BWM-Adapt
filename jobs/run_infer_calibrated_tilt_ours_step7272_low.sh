@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=calibrated-tilt-ours7272
+#SBATCH --account=yejin
+#SBATCH --partition=yejin-lo
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=180G
+#SBATCH --time=04:00:00
+#SBATCH --requeue
+#SBATCH --output=/hai/scratch/cyzhou05/projects/TTT-Physics/repos/BWM-Adapt/logs/slurm/%x-%j.out
+#SBATCH --error=/hai/scratch/cyzhou05/projects/TTT-Physics/repos/BWM-Adapt/logs/slurm/%x-%j.err
+
+set -euo pipefail
+REPO=/hai/scratch/cyzhou05/projects/TTT-Physics/repos/BWM-Adapt
+cd "$REPO"
+source /afs/ir/users/c/y/cyzhou05/TTT-Physics/envs/activate_bwm.sh
+export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
+export TOKENIZERS_PARALLELISM=false WANDB_MODE=disabled PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+OUT=${1:?Usage: sbatch this-script OUTPUT_DIR}
+DATASET=/afs/ir/users/c/y/cyzhou05/TTT-Physics/datasets/pushbox_tilt/libero_push_box_gravity_event80_matched_actions_15env_150eps_lerobot_2026-11-07_hai-machine
+if [[ -f "$OUT/.evaluation_complete" ]]; then exit 0; fi
+python scripts/evaluation/prepare_pushbox_tilt_transfer.py prepare --dataset-root "$DATASET" --output-dir "$OUT" --workers 4
+PROTOCOL=$OUT/protocol
+if [[ ! -f "$OUT/.complete" ]]; then
+  CACHE=/tmp/$USER/bwm_shared
+  WAN=$CACHE/Wan2.2-TI2V-5B
+  FILES=(diffusion_pytorch_model.safetensors.index.json diffusion_pytorch_model-00001-of-00003.safetensors diffusion_pytorch_model-00002-of-00003.safetensors diffusion_pytorch_model-00003-of-00003.safetensors Wan2.2_VAE.pth)
+  for candidate in "$WAN" /tmp/$USER/bwm_shared_cache/Wan2.2-TI2V-5B; do
+    complete=true
+    for file in "${FILES[@]}"; do if [[ ! -s "$candidate/$file" ]]; then complete=false; fi; done
+    if [[ "$complete" == true ]]; then WAN=$candidate; break; fi
+  done
+  SOURCE=outputs/curc32r65ib2-nc015_88823/step-7272.safetensors
+  CHECKPOINT=$CACHE/event80_checkpoints/ours_step7272.safetensors
+  mkdir -p "$CACHE" "$WAN" "$(dirname "$CHECKPOINT")" "$OUT/raw/initial_z" "$OUT/raw/stage2_support" "$OUT/transfer/raw"
+  nvidia-smi -L
+  df -h /tmp
+  (
+    flock 9
+    for file in "${FILES[@]}"; do
+      if [[ ! -s "$WAN/$file" ]]; then
+        printf '[stage] %s\n' "$file"
+        rsync -aL --partial "models/Wan2.2-TI2V-5B/$file" "$WAN/$file.partial"
+        mv "$WAN/$file.partial" "$WAN/$file"
+      fi
+    done
+  ) 9>"$CACHE/staging.lock"
+  (
+    flock 8
+    if [[ ! -s "$CHECKPOINT" ]] || [[ $(stat -c %s "$CHECKPOINT") != $(stat -Lc %s "$SOURCE") ]]; then
+      rsync -aL --partial "$SOURCE" "$CHECKPOINT.partial"
+      mv "$CHECKPOINT.partial" "$CHECKPOINT"
+    fi
+  ) 8>"$CHECKPOINT.lock"
+  source "$PROTOCOL/indices.env"
+  printf '%s\n' "$SLURM_JOB_ID" > "$OUT/slurm_job_id.txt"
+  python scripts/infer.py --config "$PROTOCOL/inference_config.yaml" \
+    --model_paths "$WAN" --ckpt_path "$CHECKPOINT" --sample_indices "$ALL_INDICES" \
+    --physical_context_override "$INITIAL_Z" --output_path "$OUT/raw/initial_z" \
+    --skip_existing --num_inference_steps 25 --cfg_scale 1 --fps 20 --quality 6 --seed 20260708
+  python scripts/infer_stage2_ttt.py --config "$PROTOCOL/inference_config.yaml" \
+    --model_paths "$WAN" --ckpt_path "$CHECKPOINT" --stage2_ckpt_path "$CHECKPOINT" \
+    --dataset_metadata_path "$PROTOCOL/evaluation_metadata.jsonl" \
+    --support_metadata_path "$PROTOCOL/evaluation_metadata.jsonl" --stage2_group_keys context_group_id \
+    --ttt_support_same_as_query --ttt_adapt_scope context --ttt_context_fp32 \
+    --ttt_support_gradient_accumulation --ttt_initial_context_table_path "$PROTOCOL/active35.context_table.json" \
+    --ttt_context_table_path "$PROTOCOL/active35.context_table.json" --ttt_context_active_values "$ACTIVE_FRICTIONS" \
+    --sample_indices "$SUPPORTS" --output_path "$OUT/raw/stage2_support" \
+    --comparison_output_path "$OUT/support_comparisons" \
+    --ttt_context_trajectory_path "$OUT/context_trajectory.jsonl" \
+    --ttt_context_pca_output_path "$OUT/context_trajectory_internal.svg" \
+    --ttt_transfer_targets_by_source "$TRANSFER_MAP" --ttt_transfer_output_path "$OUT/transfer/raw" \
+    --ttt_transfer_plan_output_path "$OUT/transfer/transfer_plan.json" \
+    --ttt_transfer_skip_existing --skip_existing --resume_context_trajectory \
+    --stage2_inner_steps 40 --stage2_inner_lr 3.0 \
+    --stage2_inner_lr_schedule '3.0:10,1.5:10,0.5:10,0.15:10' \
+    --stage2_inner_grad_clip 1.0 --stage2_context_reg_weight 0.001 \
+    --stage2_context_clamp_min 0 --stage2_context_clamp_max 1 \
+    --num_inference_steps 25 --cfg_scale 1 --fps 20 --quality 6 --seed 20260708
+  python scripts/evaluation/prepare_pushbox_tilt_transfer.py finish --dataset-root "$DATASET" --output-dir "$OUT"
+fi
+python scripts/evaluation/evaluate_pushbox_tilt_transfer.py --inference-root "$OUT" --workers 4
+python scripts/evaluation/prepare_tilt_transfer_formal_metrics.py --inference-root "$OUT"
+python scripts/evaluation/evaluate_event80_benchmark.py --config "$PROTOCOL/formal_evaluation_config.yaml"
+touch "$OUT/.evaluation_complete"

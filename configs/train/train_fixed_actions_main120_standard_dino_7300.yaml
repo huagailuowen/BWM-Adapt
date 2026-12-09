@@ -1,0 +1,23 @@
+# Native Event80 baselines on the new single-view fixed-action dataset.
+# This recipe deliberately keeps the legacy fixed 65-105 benchmark window.
+source_configs:
+  standard: configs/train/train_push_box_event80_active35_standard_pooled_wm_2gpu_24h.yaml
+  dino: configs/train/train_push_box_event80_active35_dinov2_temporal_attention_k1_3envpergpu_2gpu_24h.yaml
+dataset_root: /afs/ir/users/c/y/cyzhou05/TTT-Physics/datasets/pushbox/libero_push_box_fixed_actions_segmented80_10action_hidden_main120_mjpeg_lerobot_2026-11-08_hai-machine
+source_metadata: outputs/friction80_fixed_actions_randomstart0_70_chunk41_c32_2gpu_6e8a2c_active35_20261109/data/episode_metadata.jsonl
+source_action_stats: outputs/friction80_fixed_actions_randomstart0_70_chunk41_c32_2gpu_6e8a2c_active35_20261109/data/action_stats.json
+active_environment_ids: [0, 20, 40, 59, 79, 30, 10, 69, 49, 35, 25, 54, 15, 64, 5, 74, 44, 38, 42, 33, 46, 28, 51, 23, 56, 18, 61, 13, 66, 8, 71, 3, 76, 39, 41]
+window: [65, 105]
+num_frames: 41
+seed: 20260708
+max_updates: 7300
+save_steps: 200
+checkpoint_keep_last: 2
+log_steps: 2
+warmup_steps: 100
+standard_environments_per_rank: 4
+standard_episodes_per_environment: 4
+dinov2_environments_per_rank: 3
+dinov2_queries_per_environment: 5
+dinov2_support_k: 1
+source_checkpoint: ckpt/BLM/step-12000.safetensors

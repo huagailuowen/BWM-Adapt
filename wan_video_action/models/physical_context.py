@@ -9,6 +9,7 @@ import torch.nn as nn
 
 PUSH_BOX_FRICTION_CONTEXT_MU_MIN = 0.0
 PUSH_BOX_FRICTION_CONTEXT_MU_MAX = 0.25
+MASS_FRICTION_CONTEXT_MASS_SCALE_KG = 2.0
 
 
 def normalize_push_box_friction_mu(mu: float) -> float:
@@ -37,6 +38,60 @@ class PhysicalContextConfig:
     input_norm: str = "layernorm"
     projection: str = "mlp"
     temporal_position: str = "none"
+    oracle_friction: bool = False
+    oracle_mass_friction: bool = False
+
+
+class OracleFrictionMapper(nn.Module):
+    """Raw friction mu -> fixed mu/0.25 normalization -> a shared 32-D Z.
+
+    No LayerNorm is applied to the scalar input: it would erase the signal.
+    Biases and a nonlinear hidden layer preserve more than scalar magnitude
+    before the downstream Z LayerNorm. Values above 0.25 are not clipped.
+    """
+
+    def __init__(self, context_dim: int = 32):
+        super().__init__()
+        self.register_buffer("mu_scale", torch.tensor(PUSH_BOX_FRICTION_CONTEXT_MU_MAX))
+        self.net = nn.Sequential(
+            nn.Linear(1, 128), nn.SiLU(), nn.Linear(128, context_dim), nn.Sigmoid()
+        )
+
+    def forward(self, mu: torch.Tensor) -> torch.Tensor:
+        if mu.shape[-1] != 1:
+            raise ValueError(f"Oracle friction requires a scalar mu, got {tuple(mu.shape)}.")
+        if not bool(torch.isfinite(mu).all()) or bool((mu < 0).any()):
+            raise ValueError("Oracle friction must be finite and non-negative.")
+        return self.net(mu / self.mu_scale)
+
+
+class OracleMassFrictionMapper(nn.Module):
+    """[mass in kg, friction mu] -> [mass/2, mu/0.25] -> shared Z32.
+
+    These scales are fixed, not fitted from batches. Inputs outside the nominal
+    ranges are not clipped. Input LayerNorm is deliberately omitted: normalizing
+    a two-scalar vector would discard physical magnitude information.
+    """
+
+    def __init__(self, context_dim: int = 32):
+        super().__init__()
+        self.register_buffer("mass_scale_kg", torch.tensor(MASS_FRICTION_CONTEXT_MASS_SCALE_KG))
+        self.register_buffer("mu_scale", torch.tensor(PUSH_BOX_FRICTION_CONTEXT_MU_MAX))
+        self.net = nn.Sequential(
+            nn.Linear(2, 128), nn.SiLU(), nn.Linear(128, context_dim), nn.Sigmoid()
+        )
+
+    def forward(self, parameters: torch.Tensor) -> torch.Tensor:
+        if parameters.shape[-1] != 2:
+            raise ValueError(f"Oracle mass/friction requires [mass_kg, mu], got {tuple(parameters.shape)}.")
+        if not bool(torch.isfinite(parameters).all()):
+            raise ValueError("Oracle physical parameters must be finite.")
+        if bool((parameters[..., 0] <= 0).any()) or bool((parameters[..., 1] < 0).any()):
+            raise ValueError("Oracle mass must be positive and friction must be non-negative.")
+        normalized = torch.stack(
+            (parameters[..., 0] / self.mass_scale_kg, parameters[..., 1] / self.mu_scale), dim=-1
+        )
+        return self.net(normalized)
 
 
 class BiasFreeMLP(nn.Module):
@@ -74,8 +129,12 @@ class PhysicalContextEncoder(nn.Module):
         input_norm: str = "layernorm",
         projection: str = "mlp",
         temporal_position: str = "none",
+        oracle_friction: bool = False,
+        oracle_mass_friction: bool = False,
     ):
         super().__init__()
+        if oracle_friction and oracle_mass_friction:
+            raise ValueError("Select either friction-only or joint mass/friction oracle conditioning.")
         if context_dim <= 0:
             raise ValueError(f"context_dim must be positive, got {context_dim}.")
         if model_dim <= 0:
@@ -108,6 +167,12 @@ class PhysicalContextEncoder(nn.Module):
             input_norm=input_norm,
             projection=projection,
             temporal_position=temporal_position,
+            oracle_friction=bool(oracle_friction),
+            oracle_mass_friction=bool(oracle_mass_friction),
+        )
+        self.oracle_mapper = (
+            OracleMassFrictionMapper(context_dim) if oracle_mass_friction else
+            OracleFrictionMapper(context_dim) if oracle_friction else None
         )
         self.default_context = nn.Parameter(torch.full((num_tokens, context_dim), float(init_value)))
         if init_std > 0:
@@ -150,6 +215,16 @@ class PhysicalContextEncoder(nn.Module):
         dtype: torch.dtype,
         device: torch.device | str,
     ) -> torch.Tensor:
+        if self.oracle_mapper is not None:
+            if physical_context is None:
+                expected = "[mass_kg, mu]" if self.config.oracle_mass_friction else "[mu]"
+                raise ValueError(f"Oracle conditioning requires raw physical_context={expected}.")
+            raw_mu = torch.as_tensor(physical_context, device=device, dtype=dtype)
+            if raw_mu.ndim == 0:
+                raw_mu = raw_mu.reshape(1, 1, 1)
+            elif raw_mu.ndim == 1:
+                raw_mu = raw_mu.reshape(1, 1, -1)
+            physical_context = self.oracle_mapper(raw_mu)
         if physical_context is None:
             context = self.default_context.unsqueeze(0).expand(batch_size, -1, -1)
             return context.to(device=device, dtype=dtype)

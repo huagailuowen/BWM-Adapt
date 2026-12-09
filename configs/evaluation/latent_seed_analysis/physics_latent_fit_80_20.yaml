@@ -1,0 +1,31 @@
+output_root: results/latent_seed_analysis/physics_latent_fit_80_20_20261110
+split_seed: 20261110
+train_fraction: 0.8
+cv_folds: 5
+physical_transforms: [identity, log10]
+alphas: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+rbf_gamma_factors: [0.25, 1.0, 4.0]
+tasks:
+  - name: event80
+    source: results/latent_seed_analysis/sim_main_five_tasks_4seeds_20261110/event80
+    new_seeds: [0, 1, 2, 3]
+    targets: [{name: friction_mu, key: friction_mu, unit: dimensionless}]
+  - name: gravity
+    source: results/latent_seed_analysis/sim_main_five_tasks_4seeds_20261110/gravity
+    new_seeds: [0, 1, 2, 3]
+    targets: [{name: gravity_mps2, key: gravity_mps2, unit: m/s2}]
+  - name: mass_collision
+    source: results/latent_seed_analysis/sim_main_five_tasks_4seeds_20261110/mass_collision
+    new_seeds: [0, 1, 2, 3]
+    targets: [{name: target_mass_kg, key: target_mass_kg, unit: kg}]
+  - name: mass_balance
+    source: results/latent_seed_analysis/sim_main_five_tasks_4seeds_20261110/mass_balance
+    new_seeds: [0, 1, 2, 3]
+    targets: [{name: mass_ratio, key: mass_ratio, unit: dimensionless}]
+  - name: mass_friction
+    source: results/latent_seed_analysis/mass_friction_canonical9700_id15_ood15_2seeds_20261110/mass_friction
+    new_seeds: [0, 1]
+    # friction_mu in this dataset is a group index, not the physical friction.
+    targets:
+      - {name: target_mass_kg, key: target_mass_kg, unit: kg}
+      - {name: table_friction_mu, key: target_table_friction_mu, unit: dimensionless}

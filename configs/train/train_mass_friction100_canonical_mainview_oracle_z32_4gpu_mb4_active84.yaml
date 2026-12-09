@@ -1,0 +1,100 @@
+# Fresh official BWM initialization; not a resume from the learned latent table.
+# Raw oracle inputs are [target_mass_kg, target_table_friction_mu].
+# Fixed normalization: [mass_kg / 2.0, mu / 0.25], no input clipping/LayerNorm.
+# Shared 2->128->32 sigmoid mapper; same downstream token + modulation paths.
+# Four ranks x (4 environments x 6 common actions) = 96 clips/update.
+# Tensor microbatch 4, six accumulation passes per rank.
+# Same 84 environments/order as the successful canonical latent experiment.
+# First 300 model steps also train the mapper; subsequently alternate frozen
+# backbone/mapper phases. Both optimizers use 1e-5, not the free-table C LR.
+dataset:
+  dataset_base_path: __LOCAL_ROOT__/dataset
+  dataset_metadata_path: __OUTPUT__/dataset/train.jsonl
+  dataset_repeat: 1
+  dataset_num_workers: 0
+  data_file_keys: video,action
+video:
+  height: 224
+  width: 224
+  num_frames: 61
+  max_pixels: 16777216
+  num_history_frames: 1
+  resize_mode: fit
+  time_division_factor: 4
+  time_division_remainder: 1
+  spatial_division_factor: 32
+  chunk_mode: static
+  pad_short_chunks: true
+  video_light_augmentation_enabled: false
+model:
+  model_paths: __CACHE__/Wan2.2-TI2V-5B
+  model_config_path: configs/model/wan2_2_ti2v_5b.yaml
+  initialize_model_on_cpu: false
+  text_mode: none
+  enable_text: false
+  enable_dit: true
+  enable_vae: true
+  enable_image: false
+  action_mode: adaln
+action:
+  action_type: eef_delta
+  action_stat_path: __OUTPUT__/dataset/action_stats.json
+  action_dim: 14
+physical_context:
+  physical_context_mode: both
+  physical_context_dim: 32
+  physical_context_tokens: 1
+  physical_context_hidden_dim: 128
+  physical_context_projection: mlp
+  physical_context_init_std: 0.0
+  physical_context_init_value: 0.5
+  physical_context_oracle_friction: false
+  physical_context_oracle_mass_friction: true
+  physical_adapter_mode: none
+grouped_context_stage1:
+  grouped_context_lr: 1.0e-5
+  grouped_context_new_context_lr: 1.0e-5
+  grouped_context_weight_decay: 0.01
+  grouped_context_model_lr_warmup_steps: 100
+  grouped_context_structured_updates: 1000000000
+  grouped_context_friction_groups_per_update: 4
+  grouped_context_actions_per_update: 6
+  grouped_context_microbatches_per_update: 24
+  grouped_context_tensor_batch_size: 4
+  grouped_context_sampling_mode: common_actions
+  grouped_context_curriculum_initial_groups: 12
+  grouped_context_curriculum_add_groups: 12
+  grouped_context_curriculum_total_groups: 84
+  grouped_context_curriculum_initial_model_steps: 300
+  grouped_context_curriculum_new_context_steps: 200
+  grouped_context_curriculum_all_context_steps: 200
+  grouped_context_curriculum_model_steps: 200
+  grouped_context_curriculum_variant: default
+  grouped_context_post_curriculum_cycle_steps: 200
+training:
+  learning_rate: 1.0e-5
+  trainable_models: dit,action_encoder,physical_context_encoder
+  find_unused_parameters: true
+  weight_decay: 0.01
+  task: sft
+  seed: 20260719
+  mixed_precision: bf16
+  batch_size: 1
+  max_timestep_boundary: 1.0
+  min_timestep_boundary: 0.0
+gradient:
+  use_gradient_checkpointing: true
+  use_gradient_checkpointing_offload: false
+  gradient_accumulation_steps: 1
+  max_grad_norm: 0.5
+output:
+  output_path: __OUTPUT__
+  ckpt_path: __CACHE__/ckpt/BLM/step-12000.safetensors
+  remove_prefix_in_ckpt: pipe.dit.
+  save_steps: 500
+  checkpoint_save_minutes: 60
+  checkpoint_keep_last: 2
+  log_steps: 2
+tracking:
+  use_wandb: false
+  use_swanlab: false

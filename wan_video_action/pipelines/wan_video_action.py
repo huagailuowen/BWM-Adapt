@@ -448,6 +448,8 @@ def build_wan_video_action_pipeline(
             input_norm=physical_context_input_norm,
             projection=physical_context_projection,
             temporal_position=physical_context_temporal_position,
+            oracle_friction=bool(_resolve_arg(args, "physical_context_oracle_friction", False)),
+            oracle_mass_friction=bool(_resolve_arg(args, "physical_context_oracle_mass_friction", False)),
         ).to(dtype=pipe.torch_dtype, device=pipe.device)
         pipe.physical_context_encoder.eval()
 

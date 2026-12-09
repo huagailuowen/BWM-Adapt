@@ -71,6 +71,8 @@ def _write_jsonl(path: Path, rows: list[dict]) -> None:
         with temporary_path.open("w", encoding="utf-8") as f:
             for row in rows:
                 f.write(json.dumps(row, sort_keys=True) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
         temporary_path.replace(path)
     finally:
         temporary_path.unlink(missing_ok=True)
@@ -1671,7 +1673,12 @@ def main() -> None:
 
     context_cache: dict[tuple, tuple[torch.Tensor, list[float], dict[str, torch.Tensor], dict[str, float]]] = {}
     rendered_support = set()
-    result_rows = []
+    saved_results_path = output_path.parent / "results.jsonl"
+    saved_results = (
+        {int(row["sample_index"]): row for row in _read_jsonl(saved_results_path)}
+        if args.resume_context_trajectory and saved_results_path.is_file() else {}
+    )
+    result_rows = list(saved_results.values())
     trajectory_rows = []
     resumed_trajectory_rows_by_sample: dict[int, list[dict]] = {}
     trajectory_path = Path(args.ttt_context_trajectory_path) if args.ttt_context_trajectory_path else output_path.parent / "context_trajectory.jsonl"
@@ -1680,28 +1687,11 @@ def main() -> None:
     if args.resume_context_trajectory and trajectory_path.exists():
         trajectory_rows = _read_jsonl(trajectory_path)
         expected_steps = len(_parse_inner_lr_schedule(args))
-        trajectory_complete_samples = {
-            int(row["sample_index"])
-            for row in trajectory_rows
-            if row.get("sample_index") is not None and int(row.get("inner_step", -1)) >= expected_steps
-        }
-        completed_context_samples = {
-            sample_index
-            for sample_index in trajectory_complete_samples
-            if (output_path / _default_pred_name(sample_index, query_rows[sample_index])).is_file()
-        }
-        resumed_trajectory_rows_by_sample = {
-            sample_index: sorted(
-                [
-                    row
-                    for row in trajectory_rows
-                    if row.get("sample_index") is not None
-                    and int(row["sample_index"]) == sample_index
-                ],
-                key=lambda row: int(row["inner_step"]),
-            )
-            for sample_index in completed_context_samples
-        }
+        from wan_video_action.evaluation.resume import completed_context_trajectories
+        resumed_trajectory_rows_by_sample = completed_context_trajectories(
+            trajectory_rows, expected_steps, context_dim=int(args.physical_context_dim)
+        )
+        completed_context_samples = set(resumed_trajectory_rows_by_sample)
         trajectory_rows = [
             row
             for row in trajectory_rows
@@ -1727,7 +1717,11 @@ def main() -> None:
         if args.ttt_transfer_plan_output_path
         else None
     )
-    transfer_plan_rows = []
+    transfer_plan_rows = (
+        json.loads(transfer_plan_output_path.read_text())
+        if args.resume_context_trajectory and transfer_plan_output_path is not None
+        and transfer_plan_output_path.is_file() else []
+    )
     if transfer_output_path is not None:
         transfer_output_path.mkdir(parents=True, exist_ok=True)
         transfer_plan_output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1736,9 +1730,6 @@ def main() -> None:
         sample_index = int(sample_index)
         resumed_sample = sample_index in completed_context_samples
         has_transfer_targets = sample_index in transfer_targets_by_source
-        if resumed_sample and not has_transfer_targets:
-            print(f"[resume_context_skip] sample_index={sample_index}", flush=True)
-            continue
         row = query_rows[sample_index]
         group_key = tuple(row.get(name.strip()) for name in args.stage2_group_keys.split(",") if name.strip())
         cache_key = sample_cache_keys[sample_index]
@@ -1879,7 +1870,7 @@ def main() -> None:
                 )
                 print(f"[support_comparison] {support_comparison}", flush=True)
             rendered_support.add(cache_key)
-        if resumed_sample:
+        if resumed_sample and pred_path.is_file():
             print(f"[resume_context_skip_prediction] sample_index={sample_index}", flush=True)
         elif pred_path.exists() and args.skip_existing:
             print(f"[skip] existing prediction {pred_path}", flush=True)
@@ -1945,6 +1936,8 @@ def main() -> None:
                 _run_autoregressive(pipe=pipe, sample=target_sample, args=args)
                 os.replace(temporary_target_path, target_pred_path)
                 torch.cuda.empty_cache()
+            transfer_plan_rows = [record for record in transfer_plan_rows
+                                  if int(record["source_index"]) != sample_index]
             transfer_plan_rows.append(
                 {
                     "source_index": sample_index,
@@ -1988,6 +1981,8 @@ def main() -> None:
                 )
                 print(f"[comparison] {comparison_file}", flush=True)
 
+        result_rows = [record for record in result_rows
+                       if int(record["sample_index"]) != sample_index]
         result_rows.append(
             {
                 "sample_index": sample_index,
@@ -2012,6 +2007,12 @@ def main() -> None:
                 "adapter_reg": float(adapt_metrics.get("adapter_reg", 0.0)),
             }
         )
+        if resumed_sample and sample_index in saved_results:
+            # Keep original adaptation diagnostics when restoring its exact Z;
+            # empty resumed-loop metrics must not overwrite them with NaNs.
+            result_rows[-1] = dict(saved_results[sample_index],
+                                  prediction_path=str(pred_path),
+                                  comparison_path=result_rows[-1]["comparison_path"])
         _write_jsonl(output_path.parent / "results.jsonl", result_rows)
 
     if trajectory_rows and context_table is not None:

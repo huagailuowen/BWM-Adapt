@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
@@ -25,6 +26,7 @@ from tqdm import tqdm
 
 from scripts.train import TimedRetentionModelLogger, WanTrainingModule, wan_parser
 from scripts.train_stage1_grouped_context import build_dataset
+from wan_video_action.grouped_tensor_batch import grouped_tensor_batch_loss
 from wan_video_action.methods.baselines.dinov2_amortized import (
     DINOv2AmortizedContextEncoder,
     Event80K1Sampler,
@@ -77,6 +79,7 @@ def add_dinov2_config(parser: argparse.ArgumentParser) -> argparse.ArgumentParse
     group.add_argument("--dinov2_trajectories_per_environment", type=int, default=0)
     group.add_argument("--dinov2_environments_per_rank", type=int, default=2)
     group.add_argument("--dinov2_queries_per_environment", type=int, default=0)
+    group.add_argument("--dinov2_tensor_batch_size", type=int, default=1)
     group.add_argument("--dinov2_head_learning_rate", type=float, default=1e-4)
     group.add_argument("--dinov2_max_updates", type=int, default=50000)
     return parser
@@ -135,6 +138,10 @@ class DINOv2WanTrainingModule(nn.Module):
                 frame_indices=support_frame_indices,
                 frame_count=support_frame_count,
             )
+        if isinstance(query_data, (list, tuple)):
+            return grouped_tensor_batch_loss(
+                self.wan, [dict(query, physical_context=code) for query in query_data]
+            )
         conditioned_query = query_data.copy()
         conditioned_query["physical_context"] = code
         return self.wan(conditioned_query)
@@ -164,6 +171,9 @@ def main() -> None:
         args = merge_yaml_and_args(args.config, parser, args)
     if int(args.dinov2_support_k) < 1:
         raise ValueError("dinov2_support_k must be positive.")
+    tensor_batch_size = int(args.dinov2_tensor_batch_size)
+    if tensor_batch_size < 1:
+        raise ValueError("dinov2_tensor_batch_size must be positive.")
     support_k_choices = None
     if args.dinov2_support_k_choices:
         support_k_choices = tuple(
@@ -233,6 +243,10 @@ def main() -> None:
         num_history_frames=args.num_history_frames,
         args=args,
     )
+    if tensor_batch_size > 1 and (
+        args.task != "sft" or not hasattr(wan, "_prepare_pipeline_inputs")
+    ):
+        raise ValueError("DINO tensor batching requires the cached single-view SFT entrypoint.")
     support_encoder = DINOv2AmortizedContextEncoder(
         model_path=args.dinov2_model_path,
         sampled_frames=args.dinov2_sampled_frames,
@@ -301,7 +315,7 @@ def main() -> None:
             f"support_k={args.dinov2_support_k} "
             f"support_k_choices={support_k_choices} "
             f"trajectories_per_environment={args.dinov2_trajectories_per_environment} "
-            f"queries_per_environment={query_label}",
+            f"queries_per_environment={query_label} tensor_batch_size={tensor_batch_size}",
             flush=True,
         )
 
@@ -311,6 +325,7 @@ def main() -> None:
     )
     for update_index in iterator:
         step = update_index + 1
+        start = time.monotonic()
         episodes = sampler.sample(
             step=step,
             process_index=accelerator.process_index,
@@ -341,27 +356,33 @@ def main() -> None:
             frame_indices = tuple(item[1] for item in support_visual)
             frame_counts = tuple(item[2] for item in support_visual)
             support_actions = tuple(support["action"] for support in supports)
-            for query_index in episode.query_indices:
-                query_counter += 1
+            for offset in range(0, query_count, tensor_batch_size):
+                indices = episode.query_indices[offset:offset + tensor_batch_size]
+                query_counter += len(indices)
+                batch_weight = query_weight * len(indices)
                 sync_context = (
                     accelerator.no_sync(model)
                     if query_counter < total_queries
                     else nullcontext()
                 )
                 with sync_context:
+                    query_data = [dataset[index] for index in indices]
                     loss = model(
-                        query_data=dataset[query_index],
+                        query_data=query_data if len(query_data) > 1 else query_data[0],
                         support_visual_features=visual_features,
                         support_action=support_actions,
                         support_frame_indices=frame_indices,
                         support_frame_count=frame_counts,
                     )
-                    accelerator.backward(loss * query_weight)
-                detached_loss += loss.detach().float() * query_weight
+                    accelerator.backward(loss * batch_weight)
+                detached_loss += loss.detach().float() * batch_weight
         if args.max_grad_norm is not None and args.max_grad_norm > 0:
             accelerator.clip_grad_norm_(model.parameters(), args.max_grad_norm)
         optimizer.step()
         scheduler.step()
+        if accelerator.is_main_process and args.log_steps and step % int(args.log_steps) == 0:
+            print(f"[dinov2_timing] step={step} seconds/update={time.monotonic()-start:.3f} "
+                  f"query_per_rank={total_queries} tensor_batch_size={tensor_batch_size}", flush=True)
         model_logger.on_step_end(
             accelerator,
             model,

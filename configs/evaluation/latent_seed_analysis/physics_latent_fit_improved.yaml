@@ -1,0 +1,12 @@
+base_config: configs/evaluation/latent_seed_analysis/physics_latent_fit_80_20.yaml
+output_root: results/latent_seed_analysis/physics_latent_fit_improved_20261110
+cv_repeats: 3
+cv_folds: 5
+selection: maximize_training_cv_success20_then_minimize_mape
+transforms:
+  event80: [identity, log10, sqrt, inverse, softlog]
+  mass_collision: [identity, log10, sqrt, inverse, saturation]
+  mass_balance: [identity, log10, sqrt, imbalance]
+  gravity: [identity, log10, sqrt, inverse_sqrt]
+light_source: results/latent_seed_analysis/sim_main_five_tasks_4seeds_20261110/light_switch
+light_seeds: [0, 1, 2, 3]

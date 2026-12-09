@@ -32,7 +32,7 @@ Baseline provenance: [DINO](metrics/stick_dino_completed_codecfix_20260919.json)
 
 Current Ours provenance: [sim-LR selection](metrics/ours_simlr_mean_selected_20260918.json), superseded for Door by the [global-mean selection](metrics/door_globalmean_selected_20260922.json) and for Soft's latest common-mask scores by the following Soft section. Stage2 uses 3.0/1.5/0.5/0.15 for ten updates each, no ROI or hard Z bounds. Door dual6500 and Stick3900 use whole-table means; Ball dual6500 uses two-cluster centers; Soft5500 uses L/R/8 family means.
 
-The [2026-09-18 sim-LR training/inference PCA](train_inference_latents_simlr_20260918_v1/train_inference_pca_preview.svg), with [source manifest](train_inference_latents_simlr_20260918_v1/manifest.json), retains the earlier cluster-initialized Door inference points; it is not the current global-mean Door table run. Circles denote training and black-bordered triangles denote inference. Latest third-latent training plots are separate experiments.
+The [sim-LR training/inference PCA](train_inference_latents_simlr_20260918_v1/train_inference_pca_preview.svg), with [source manifest](train_inference_latents_simlr_20260918_v1/manifest.json), uses the current global-mean Door inference points. Circles denote training and black-bordered triangles denote inference. Latest third-latent training plots are separate experiments.
 
 Soft includes its action-related sliding-onset Success@6deg metric, currently 81.82% (9/11) for Ours; the previous "no Soft action metric" statements below are historical.
 

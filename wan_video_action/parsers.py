@@ -162,6 +162,8 @@ def add_action_config(parser: argparse.ArgumentParser):
 
 def add_physical_context_config(parser: argparse.ArgumentParser):
     group = parser.add_argument_group("physical_context")
+    group.add_argument("--physical_context_oracle_friction", action="store_true", default=False, help="Map raw friction mu through mu/0.25 and a shared MLP to latent Z before the existing conditioning projectors.")
+    group.add_argument("--physical_context_oracle_mass_friction", action="store_true", default=False, help="Map raw [mass_kg, mu] through fixed [mass/2, mu/0.25] normalization and a shared MLP to latent Z.")
     group.add_argument(
         "--physical_context_mode",
         type=str,

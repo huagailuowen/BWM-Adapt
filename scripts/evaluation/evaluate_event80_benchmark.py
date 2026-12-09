@@ -204,15 +204,18 @@ def load_ground_truth(
     terminal_window: int,
 ) -> dict[str, Any]:
     video_paths = [dataset_root / value for value in record["video"]]
-    if len(video_paths) != 2:
-        raise ValueError(f"Expected main and wrist videos for {record['sample_id']}")
+    if len(video_paths) not in (1, 2):
+        raise ValueError(f"Expected main, optionally wrist, for {record['sample_id']}")
     start = int(record["start_frame"])
     count = int(record["length"])
     main = as_frames(read_video_frames(video_paths[0], start_frame=start, num_frames=count))
-    wrist = as_frames(read_video_frames(video_paths[1], start_frame=start, num_frames=count))
-    count = min(count, len(main), len(wrist))
+    wrist = (
+        as_frames(read_video_frames(video_paths[1], start_frame=start, num_frames=count))
+        if len(video_paths) == 2 else None
+    )
+    count = min(count, len(main), len(wrist) if wrist is not None else count)
     main = main[:count]
-    wrist = wrist[:count]
+    wrist = wrist[:count] if wrist is not None else None
     track = tracker(main, tracker_config)
     height, width = main.shape[1:3]
     return {
@@ -260,34 +263,41 @@ def evaluate_prediction(
     gt_main = ground_truth["main"]
     gt_wrist = ground_truth["wrist"]
     pred_full = as_frames(read_video_frames(prediction_path))
-    count = min(len(gt_main), len(gt_wrist), len(pred_full))
+    count = min(len(gt_main), len(pred_full), len(gt_wrist) if gt_wrist is not None else len(gt_main))
     if count <= future_start:
         raise ValueError(f"No future frames for {prediction_path}")
 
     main_width = gt_main.shape[2]
-    wrist_width = gt_wrist.shape[2]
+    wrist_width = gt_wrist.shape[2] if gt_wrist is not None else 0
     required_width = main_width + wrist_width
     if pred_full.shape[2] < required_width:
         raise ValueError(
             f"Prediction {prediction_path} has width {pred_full.shape[2]}, "
-            f"but the two GT views require at least {required_width}"
+            f"but the available GT views require at least {required_width}"
         )
+    if gt_wrist is None and pred_full.shape[2] != main_width:
+        raise ValueError(f"Single-view prediction must have width {main_width}: {prediction_path}")
     pred_main = resize_frames(
         pred_full[:count, :, :main_width], gt_main.shape[1], main_width
     )
-    pred_wrist = resize_frames(
-        pred_full[:count, :, main_width:required_width], gt_wrist.shape[1], wrist_width
+    pred_wrist = (
+        resize_frames(pred_full[:count, :, main_width:required_width], gt_wrist.shape[1], wrist_width)
+        if gt_wrist is not None else None
     )
     gt_main = gt_main[:count]
-    gt_wrist = gt_wrist[:count]
+    gt_wrist = gt_wrist[:count] if gt_wrist is not None else None
 
     evaluation_slice = slice(future_start, count)
     gt_main_float = float_frames(gt_main[evaluation_slice])
     pred_main_float = float_frames(pred_main[evaluation_slice])
-    gt_wrist_float = float_frames(gt_wrist[evaluation_slice])
-    pred_wrist_float = float_frames(pred_wrist[evaluation_slice])
-    gt_multiview = np.concatenate((gt_main_float, gt_wrist_float), axis=2)
-    pred_multiview = np.concatenate((pred_main_float, pred_wrist_float), axis=2)
+    gt_wrist_float = float_frames(gt_wrist[evaluation_slice]) if gt_wrist is not None else None
+    pred_wrist_float = float_frames(pred_wrist[evaluation_slice]) if pred_wrist is not None else None
+    # "multiview" retains its historical field name and aggregates available
+    # views only. A main-only run never invents or duplicates a wrist camera.
+    gt_multiview = (np.concatenate((gt_main_float, gt_wrist_float), axis=2)
+                    if gt_wrist_float is not None else gt_main_float)
+    pred_multiview = (np.concatenate((pred_main_float, pred_wrist_float), axis=2)
+                      if pred_wrist_float is not None else pred_main_float)
 
     gt_centers = np.asarray(ground_truth["centers"][:count], dtype=np.float64)
     pred_centers = tracker(pred_main, tracker_config).centers
@@ -325,13 +335,16 @@ def evaluate_prediction(
         "gt_start_frame": int(ground_truth["start_frame"]),
         "pred_start_frame": 0,
         "evaluated_frames": count - future_start,
+        "camera_scope": "main+wrist" if gt_wrist is not None else "main_only",
         "object_valid_gt_frames": len(centroid_errors),
         "object_excluded_gt_frames": excluded_gt,
         "psnr_main": float(np.mean(frame_psnr(gt_main_float, pred_main_float))),
-        "psnr_wrist": float(np.mean(frame_psnr(gt_wrist_float, pred_wrist_float))),
+        "psnr_wrist": (float(np.mean(frame_psnr(gt_wrist_float, pred_wrist_float)))
+                       if gt_wrist_float is not None else None),
         "psnr_multiview": float(np.mean(frame_psnr(gt_multiview, pred_multiview))),
         "ssim_main": float(np.mean(frame_ssim(gt_main_float, pred_main_float))),
-        "ssim_wrist": float(np.mean(frame_ssim(gt_wrist_float, pred_wrist_float))),
+        "ssim_wrist": (float(np.mean(frame_ssim(gt_wrist_float, pred_wrist_float)))
+                       if gt_wrist_float is not None else None),
         "ssim_multiview": float(np.mean(frame_ssim(gt_multiview, pred_multiview))),
         "lpips_multiview": (
             None

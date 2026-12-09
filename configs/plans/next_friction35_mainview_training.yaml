@@ -1,0 +1,100 @@
+schema_version: 1
+kind: planning_note_not_runnable_train_config
+status: planned_not_submitted
+recorded_on: '2026-11-08'
+
+reference:
+  experiment_job_id: 144073
+  checkpoint_step: 9700
+  config: outputs/mass_friction100_canonical_mainview_c32_oldrandom_4h200_pergpu4e6a_mb4_active84_7300_144073/config.yaml
+  cached_trainer: outputs/mass_friction100_canonical_mainview_c32_oldrandom_4h200_pergpu4e6a_mb4_active84_7300_144073/launch/train_cached.py
+
+user_confirmed:
+  task: friction_stage1_grouped_latent_training
+  camera_views:
+    - observation.images.image
+  gpu_count: 2
+  allowed_gpu_types:
+    - h200
+    - b200
+  use_one_gpu_type_per_job: true
+  environments_per_gpu: 6
+  actions_per_environment: 8
+  environment_slot_sampling:
+    status: user_approved
+    when_eligible_groups_below_6: sample_six_environment_slots_with_replacement
+    when_eligible_groups_at_least_6: sample_six_distinct_environment_groups
+    keep_logical_samples_per_gpu: 48
+    keep_global_effective_batch: 96
+    report_repeated_environment_slots_explicitly: true
+  maximum_active_environments: 35
+  completed_curriculum_rounds_before_fixed_pool: 7
+  add_no_new_environments_after_round_7: true
+  permanently_protect_checkpoint_after_round_7: true
+  protected_checkpoint_must_include:
+    - model_weights
+    - matching_context_table
+    - configuration_and_step_phase_metadata
+  protected_checkpoint_is_exempt_from_retention_pruning: true
+  after_curriculum:
+    repeat_until_time_limit_or_user_stop: true
+    phases:
+      - train: active_contexts_only
+        freeze: model_weights
+        steps: 200
+      - train: model_weights_only
+        freeze: active_contexts
+        steps: 200
+  fixed_final_step_target: null
+  existing_training_and_evaluation_runs_must_not_be_modified: true
+
+derived_batch:
+  logical_samples_per_gpu: 48
+  global_effective_batch: 96
+  matches_reference_global_effective_batch: true
+  proposed_tensor_microbatch_size: 4
+  accumulation_microbatches_per_gpu_if_microbatch_4: 12
+  changing_tensor_microbatch_must_not_silently_reduce_logical_batch: true
+
+reference_schedule_defaults:
+  initial_environments: 5
+  environments_added_per_curriculum: 5
+  initial_model_only_steps: 300
+  model_lr_warmup_steps_within_initial_phase: 100
+  curriculum_round_steps: 1000
+  curriculum_phases:
+    - train: newly_introduced_contexts_only
+      steps: 200
+      context_learning_rate: 0.09
+    - train: all_active_contexts_only
+      steps: 200
+      context_learning_rate: 0.03
+    - train: model_weights_only
+      steps: 200
+      model_learning_rate: 0.00001
+    - train: all_active_contexts_only
+      steps: 200
+      context_learning_rate: 0.03
+    - train: model_weights_only
+      steps: 200
+      model_learning_rate: 0.00001
+  post_curriculum_context_learning_rate: 0.03
+  post_curriculum_model_learning_rate: 0.00001
+  expected_round_7_completion_step_if_defaults_preserved: 7300
+  protection_trigger: actual_completion_of_round_7_not_an_unchecked_hardcoded_step
+  ordinary_complete_checkpoint_retention: 2
+
+acceleration_plan:
+  frozen_vae_clip_and_first_frame_latent_cache: true
+  node_local_predecoded_frame_cache: true
+  pinned_memory_latent_transfers: true
+  tensor_microbatching: true
+  recompute_diffusion_noise_and_timestep_for_every_sample: true
+  do_not_cache_trainable_action_or_context_embeddings: true
+  generalize_reference_hardcoded_episode_counts_and_frame_window: true
+  immutable_latent_cache_requires_unchanged_pixels_and_frozen_vae: true
+  authoritative_checkpoints_must_be_published_to_shared_storage: true
+
+confirm_before_launch:
+  dataset_and_frame_window: required
+  allocation_wall_clock_limit: required

@@ -14,6 +14,8 @@ set -euo pipefail
 ROOT=/hai/scratch/cyzhou05/projects/TTT-Physics/repos/BWM-Adapt
 cd "$ROOT"
 case "${1:-}" in
+  c8_common) TEMPLATE=configs/train/train_push_box_event80_iterative_c8_common_actions_2gpu_24h.yaml ;;
+  c16_common) TEMPLATE=configs/train/train_push_box_event80_iterative_c16_common_actions_2gpu_24h.yaml ;;
   c4) TEMPLATE=configs/train/train_push_box_event80_iterative_c4_2gpu_24h.yaml ;;
   c8) TEMPLATE=configs/train/train_push_box_event80_iterative_c8_2gpu_24h.yaml ;;
   c64) TEMPLATE=configs/train/train_push_box_event80_iterative_c64_2gpu_24h.yaml ;;
@@ -21,7 +23,7 @@ case "${1:-}" in
   direct3072) TEMPLATE=configs/train/train_push_box_event80_iterative_direct_token3072_2gpu_24h.yaml ;;
   c32_100_100) TEMPLATE=configs/train/train_push_box_event80_iterative_c32_100_100_2gpu_24h.yaml ;;
   c32_400_400) TEMPLATE=configs/train/train_push_box_event80_iterative_c32_400_400_2gpu_24h.yaml ;;
-  *) printf 'usage: %s c4|c8|c64|c128|direct3072|c32_100_100|c32_400_400\n' "$0" >&2; exit 2 ;;
+  *) printf 'usage: %s c4|c8|c8_common|c16_common|c64|c128|direct3072|c32_100_100|c32_400_400\n' "$0" >&2; exit 2 ;;
 esac
 
 RUN_CONFIG="tmp/run_configs/event80_active35_${1}_iterative_${SLURM_JOB_ID}.yaml"

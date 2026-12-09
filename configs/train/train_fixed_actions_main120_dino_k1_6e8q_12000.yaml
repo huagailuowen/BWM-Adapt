@@ -1,0 +1,23 @@
+# DINO K=1 against the fixed-window main120 6x8 reference, from original BLM.
+source_configs:
+  dino: configs/train/train_push_box_event80_active35_dinov2_temporal_attention_k1_3envpergpu_2gpu_24h.yaml
+dataset_root: /afs/ir/users/c/y/cyzhou05/TTT-Physics/datasets/pushbox/libero_push_box_fixed_actions_segmented80_10action_hidden_main120_mjpeg_lerobot_2026-11-08_hai-machine
+source_metadata: outputs/friction80_fixed_actions_mainview_c32_2gpu_6e8a_active35_20261108/data/train.jsonl
+source_action_stats: outputs/friction80_fixed_actions_mainview_c32_2gpu_6e8a_active35_20261108/data/action_stats.json
+active_environment_ids: [0, 20, 40, 59, 79, 30, 10, 69, 49, 35, 25, 54, 15, 64, 5, 74, 44, 38, 42, 33, 46, 28, 51, 23, 56, 18, 61, 13, 66, 8, 71, 3, 76, 39, 41]
+window: [65, 105]
+num_frames: 41
+seed: 20260708
+max_updates: 12000
+protected_checkpoint_steps: [7300]
+save_steps: 200
+checkpoint_keep_last: 2
+log_steps: 2
+warmup_steps: 100
+dinov2_environments_per_rank: 6
+dinov2_queries_per_environment: 8
+dinov2_support_k: 1
+dinov2_distinct_actions: true
+dinov2_tensor_batch_size: 4
+node_frame_cache: true
+source_checkpoint: ckpt/BLM/step-12000.safetensors

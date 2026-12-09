@@ -1,0 +1,23 @@
+version: 1
+output_root: results/latent_seed_analysis/mass_friction_canonical9700_id15_ood15_2seeds_20261110
+seeds: [0, 1]
+inner_steps: 40
+inner_lr_schedule: "3.0:10,1.5:10,0.5:10,0.15:10"
+inner_grad_clip: 1.0
+context_reg_weight: 0.0
+context_clamp_min: 0.0
+context_clamp_max: 1.0
+support_loss_reduction: mean
+tasks:
+  - name: mass_friction
+    environments: 30
+    support_count: 1
+    training_config: outputs/infer_massfric_canonical_mainview_step9700_id15_ood15_k1_x5fp32_20261106/config.yaml
+    checkpoint: outputs/infer_massfric_canonical_mainview_step9700_id15_ood15_k1_x5fp32_20261106/checkpoint/step-9700.safetensors
+    cache_names: [massfric-canonical-step9700.safetensors, massfric-canonical9700.safetensors]
+    formal_method_root: outputs/infer_massfric_canonical_mainview_step9700_id15_ood15_k1_x5fp32_20261106
+    support_metadata: outputs/infer_massfric_canonical_mainview_step9700_id15_ood15_k1_x5fp32_20261106/protocol/train.jsonl
+    support_environment_key: environment_group_id
+    environment_manifest: outputs/infer_massfric_canonical_mainview_step9700_id15_ood15_k1_x5fp32_20261106/protocol/support_query_manifest.json
+    dataset_base_path: /afs/ir/users/c/y/cyzhou05/TTT-Physics/datasets/mass-fric/libero_two_box_canonical_framewise_900eps_lerobot
+    frame_stride: 1
