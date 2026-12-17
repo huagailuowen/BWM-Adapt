@@ -1,0 +1,64 @@
+{
+  "camera_mode": "main",
+  "dataset_base_path": "/hai/scratch/cyzhou05/projects/TTT-Physics/datasets/robomme-lightSwitch/robomme_light_switch_independent_controls_random8_fixed_close_buttons_no_pause_random_initial_absolute_eef_200eps_hai-machine_lerobot",
+  "episode_count": 200,
+  "event_definition": "episodes[].events[].step physical button trigger",
+  "event_window_index_counts": {
+    "11": 150,
+    "12": 127,
+    "13": 125,
+    "14": 122,
+    "15": 133,
+    "16": 141,
+    "17": 134,
+    "18": 123,
+    "19": 127,
+    "20": 156,
+    "21": 119,
+    "22": 143
+  },
+  "forbidden_timing_inputs": [
+    "lamp_on",
+    "lamp transition",
+    "controls_lamp",
+    "causal_class"
+  ],
+  "generator_metadata": "/hai/scratch/cyzhou05/projects/TTT-Physics/datasets/robomme-lightSwitch/robomme_light_switch_independent_controls_random8_fixed_close_buttons_no_pause_random_initial_absolute_eef_200eps_hai-machine_lerobot/robomme_light_switch_independent_controls_metadata.json",
+  "legacy_metadata_used_only_for_group_and_annotations": "data/lightswitch_randominitial_absolute_eef_event33_group20_20260801/event_centered_group20_train.jsonl",
+  "sample_count": 1600,
+  "sample_counts_by_causal_class": {
+    "blue_only": 400,
+    "both": 400,
+    "neither": 400,
+    "red_only": 400
+  },
+  "sample_counts_by_group": {
+    "0": 80,
+    "1": 80,
+    "10": 80,
+    "11": 80,
+    "12": 80,
+    "13": 80,
+    "14": 80,
+    "15": 80,
+    "16": 80,
+    "17": 80,
+    "18": 80,
+    "19": 80,
+    "2": 80,
+    "3": 80,
+    "4": 80,
+    "5": 80,
+    "6": 80,
+    "7": 80,
+    "8": 80,
+    "9": 80
+  },
+  "window": {
+    "event_window_index_max": 22,
+    "event_window_index_min": 11,
+    "frame_stride": 1,
+    "num_frames": 33,
+    "window_seed": 20260827
+  }
+}

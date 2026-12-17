@@ -1,0 +1,25 @@
+{
+  "action_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "chunk_type": "push_65_105",
+  "end_frame": 105,
+  "episodes": 800,
+  "friction_mu_max": 0.2,
+  "friction_mu_min": 0.002,
+  "num_action_ids": 10,
+  "num_frames": 41,
+  "num_friction_values": 80,
+  "source_manifest": "data/push_box_bwm_event_tap_segmented80_10action_A500_offset160_stop_pushmotion41f_10chunk_20260705/train.jsonl",
+  "start_frame": 65,
+  "train_samples": 800
+}

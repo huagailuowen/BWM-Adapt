@@ -1,0 +1,20 @@
+{
+  "active_group_ids": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    9,
+    11,
+    12,
+    13,
+    17,
+    18,
+    19
+  ],
+  "camera_mode": "main",
+  "sample_count": 960,
+  "samples_per_group": 80,
+  "source_group20_metadata": "data/lightswitch_randominitial_absolute_eef_physicalpress33jitter11to22_maincam_group20_20260827/physical_press_event_group20_train.jsonl"
+}

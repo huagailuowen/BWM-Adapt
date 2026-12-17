@@ -1,0 +1,69 @@
+{
+  "action_stats_scope": "training 20 ratios only",
+  "episodes": 450,
+  "frame_stride": 2,
+  "main_view_only": true,
+  "model_frames": 41,
+  "raw_window_frames": 80,
+  "raw_windows": [
+    [
+      0,
+      80
+    ],
+    [
+      40,
+      120
+    ],
+    [
+      70,
+      150
+    ]
+  ],
+  "required_late_windows_per_six": 4,
+  "source_root": "/hai/scratch/cyzhou05/projects/TTT-Physics/datasets/mass_balance/libero_mass_balance_workspace_random_30ratio_15support_450eps_combined_train20_test10_nominal_z_absolute_eef_lerobot_2026-09-02_hai-machine",
+  "temporal_padding": "repeat each window's final sampled frame once",
+  "test_environments": 10,
+  "test_episodes": 150,
+  "test_ratios": [
+    0.1538930517,
+    0.2332582479,
+    0.3535533906,
+    0.5358867313,
+    0.8122523964,
+    1.2311444133,
+    1.8660659831,
+    2.8284271247,
+    4.2870938501,
+    6.4980191708
+  ],
+  "test_samples": 450,
+  "train_environments": 20,
+  "train_episodes": 300,
+  "train_ratios": [
+    0.125,
+    0.1666666667,
+    0.2,
+    0.25,
+    0.3333333333,
+    0.4,
+    0.5,
+    0.6666666667,
+    0.8,
+    1.0,
+    1.25,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0
+  ],
+  "train_samples": 900,
+  "unique_sampled_frames": 40,
+  "video_keys": [
+    "observation.images.image"
+  ]
+}
