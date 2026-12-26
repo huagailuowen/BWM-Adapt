@@ -52,3 +52,26 @@ when the job started (HEAD is newer; older versions are in git history).
 
 Real-robot datasets on ModelScope are the converted LeRobot copies used for
 training; the pre-conversion raw recordings are on a separate workstation.
+
+## T2-z paper (arXiv 2610.22364v2) experiment index
+
+Where each experiment in the paper lives. `R` stands for
+`results/pushbox_friction_event80/event80_grid_id5_ood5_k1_oracle_informative_support25_60_v1`.
+All `results/` content is also archived on ModelScope `huagailuowen/T2-z-ckpt/results/`.
+Simulation datasets and their collectors are listed in the TTT4dynamics README
+("Released Simulation Datasets").
+
+| Paper item | Results in this repo | Training / evaluation configs |
+| --- | --- | --- |
+| Table 1, sim main results (7 tasks) | `results/sim_all_methods_main_table_v1/`; per-task roots in `docs/FORMAL_PAPER_DATA_SOURCES.md` section 4.2 | Ours: the table above. Baselines: `configs/train/*standard_pooled_wm*`, `configs/evaluation/` (listed per task in `docs/FORMAL_PAPER_DATA_SOURCES.md`) |
+| Table 2, real main results (4 tasks) | `results/real97_all_methods_main_table_v1/` | `configs/evaluation/real97_{door,ball,stick,soft}_ours_simlr_mean_20260918_v1.json` and the baseline configs in `docs/FORMAL_PAPER_DATA_SOURCES.md` section 2 |
+| Table 3, latent and training ablations (Friction) | `R/metrics/formal_ablation_without_c4_v1/` and `R/methods/{joint_model_latent_training_curriculum700, ours_direct_environment_token, latent_c32_jitter005_89030, iterative_c32_100_100, iterative_c32_400_400}` | `configs/train/train_push_box_event80_joint_model_c_curriculum700_c32_active35_2gpu_24h.yaml`, `..._iterative_direct_token3072_2gpu_24h.yaml`, `..._iterative_c32_100_100_2gpu_24h.yaml`, `..._iterative_c32_400_400_2gpu_24h.yaml`; random init: `reproduce/run_configs/curc32jit5twonew_89030.yaml` |
+| Table 11 / Figure 5(c,d), number of test-time trajectories K | `results/support_number_analysis/` (README there lists every K variant) | inputs recorded in each variant's `config.json` / `input_manifest/` |
+| Table 12, latent dimension (Friction) | `R/methods/ours_context_dim_{8,16,64,128}_common_actions/` (32 = `R/methods/ours/`) | `configs/train/train_push_box_event80_iterative_c{8,16,64,128}_common_actions_2gpu_24h.yaml`; launcher `jobs/run_train_event80_active35_representation_iterative_2gpu_high_24h.sh` (`docs/event80_latent_dimension_ablation_training.md`) |
+| Figure 5(a,b), test-time LR schedule and step count | `R/metrics/inner_schedule_ablation_v1/event80_inner_schedule_ablation_table.csv` | `configs/evaluation/event80_inner_schedule_ablation.yaml`, `configs/evaluation/inference/event80/ours_step7272_inner_schedule_ablation.yaml` |
+| Figures 1, 4 and 9, latent PCA | `results/sim_all_methods_main_table_v1/ours_formal_train_test_latents_pca*`, `results/real97_all_methods_main_table_v1/latest_third_latent_pca_20260919_v1/` | `results/real97_all_methods_main_table_v1/plot_latest_third_latent_pca_20260919.py` |
+| Figures 10 and 11, training and inference efficiency | `results/efficiency_analysis/` | `results/efficiency_analysis/README.md` |
+| Figures 6 and 12-22, qualitative | `results/sim_qualititive/`, `results/real_qualititive/` | `build_sim_qualitative.py`, `build_real_qualitative.py` in those folders |
+
+Ablation checkpoints (Table 3 and Table 12) and baseline checkpoints are not
+released; only the 13 T2-z checkpoints above are on ModelScope.
