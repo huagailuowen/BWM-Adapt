@@ -1,0 +1,63 @@
+{
+  "task": "door",
+  "dataset_base_path": "/afs/ir/users/c/y/cyzhou05/TTT-Physics/datasets_real/door_close_9_7",
+  "version": "20260909_v2",
+  "train_manifest_sha256": "272d0591cbb4cc8a09a82d0e467580105414848df25308da2ad8c5d5160c0711",
+  "environment_ids": {
+    "door-0_lerobot": 0,
+    "door-12u-Half-11d-Half_lerobot": 1,
+    "door-12u-Half_lerobot": 2,
+    "door-2u-1d_lerobot": 3,
+    "door-2u-4d_lerobot": 4,
+    "door-3u-4d_lerobot": 5,
+    "door-3u_lerobot": 6,
+    "door-4d_lerobot": 7,
+    "door-6u-7d_lerobot": 8,
+    "door-6u-8d_lerobot": 9
+  },
+  "train_episodes_per_environment": {
+    "door-0_lerobot": 30,
+    "door-12u-Half-11d-Half_lerobot": 38,
+    "door-12u-Half_lerobot": 50,
+    "door-2u-1d_lerobot": 49,
+    "door-2u-4d_lerobot": 46,
+    "door-3u-4d_lerobot": 32,
+    "door-3u_lerobot": 45,
+    "door-4d_lerobot": 52,
+    "door-6u-7d_lerobot": 46,
+    "door-6u-8d_lerobot": 50
+  },
+  "episode_counts": {
+    "train": 438,
+    "test": 100
+  },
+  "chunk_counts": {
+    "train": 10614,
+    "test": 2398,
+    "ood": 0
+  },
+  "action_type": "joint_target_export",
+  "action_source_fields": [
+    "target_joint_action",
+    "target_action"
+  ],
+  "ball_pre_return_margin_frames": null,
+  "door_event_source": "target_action",
+  "model_size_wh": [
+    256,
+    192
+  ],
+  "model_frames": 49,
+  "frame_stride": 1,
+  "padding": "min(start + stride*k, episode_length-1) for both video and target",
+  "batch_per_gpu": [
+    3,
+    8
+  ],
+  "curriculum_groups": [
+    5,
+    5
+  ],
+  "fast_ball_precise_branch_fallbacks": [],
+  "heldout_environments": []
+}

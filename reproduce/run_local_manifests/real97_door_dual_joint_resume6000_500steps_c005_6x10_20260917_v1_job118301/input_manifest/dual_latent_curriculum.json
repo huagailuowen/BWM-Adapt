@@ -1,0 +1,443 @@
+{
+  "initial_model_only_steps": [
+    1,
+    300
+  ],
+  "initial_model_lr_warmup_steps": 100,
+  "group_order": [
+    0,
+    5,
+    10,
+    14,
+    19,
+    8,
+    12,
+    3,
+    16,
+    9,
+    11,
+    7,
+    6,
+    13,
+    4,
+    15,
+    2,
+    17,
+    1,
+    18
+  ],
+  "group_order_rule": "legacy_nested_uniform_on_virtual_ids",
+  "rounds": [
+    {
+      "round": 1,
+      "start_step": 301,
+      "end_step": 1300,
+      "new_virtual_groups": [
+        0,
+        5,
+        10,
+        14,
+        19
+      ],
+      "new_groups": [
+        {
+          "virtual_group_id": 0,
+          "virtual_environment": "door-0_lerobot__z0",
+          "physical_environment_index": 0,
+          "physical_environment": "door-0_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 5,
+          "virtual_environment": "door-12u-Half_lerobot__z1",
+          "physical_environment_index": 2,
+          "physical_environment": "door-12u-Half_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 10,
+          "virtual_environment": "door-3u-4d_lerobot__z0",
+          "physical_environment_index": 5,
+          "physical_environment": "door-3u-4d_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 14,
+          "virtual_environment": "door-4d_lerobot__z0",
+          "physical_environment_index": 7,
+          "physical_environment": "door-4d_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 19,
+          "virtual_environment": "door-6u-8d_lerobot__z1",
+          "physical_environment_index": 9,
+          "physical_environment": "door-6u-8d_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        }
+      ],
+      "active_virtual_groups": [
+        0,
+        5,
+        10,
+        14,
+        19
+      ],
+      "phases": [
+        {
+          "phase": "new_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "all_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "model",
+          "steps": 200,
+          "c_lr": 0.0,
+          "model_lr": 1e-05
+        },
+        {
+          "phase": "all_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "model",
+          "steps": 200,
+          "c_lr": 0.0,
+          "model_lr": 1e-05
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "start_step": 1301,
+      "end_step": 2300,
+      "new_virtual_groups": [
+        8,
+        12,
+        3,
+        16,
+        9
+      ],
+      "new_groups": [
+        {
+          "virtual_group_id": 8,
+          "virtual_environment": "door-2u-4d_lerobot__z0",
+          "physical_environment_index": 4,
+          "physical_environment": "door-2u-4d_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 12,
+          "virtual_environment": "door-3u_lerobot__z0",
+          "physical_environment_index": 6,
+          "physical_environment": "door-3u_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 3,
+          "virtual_environment": "door-12u-Half-11d-Half_lerobot__z1",
+          "physical_environment_index": 1,
+          "physical_environment": "door-12u-Half-11d-Half_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 16,
+          "virtual_environment": "door-6u-7d_lerobot__z0",
+          "physical_environment_index": 8,
+          "physical_environment": "door-6u-7d_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 9,
+          "virtual_environment": "door-2u-4d_lerobot__z1",
+          "physical_environment_index": 4,
+          "physical_environment": "door-2u-4d_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        }
+      ],
+      "active_virtual_groups": [
+        0,
+        5,
+        10,
+        14,
+        19,
+        8,
+        12,
+        3,
+        16,
+        9
+      ],
+      "phases": [
+        {
+          "phase": "new_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "all_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "model",
+          "steps": 200,
+          "c_lr": 0.0,
+          "model_lr": 1e-05
+        },
+        {
+          "phase": "all_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "model",
+          "steps": 200,
+          "c_lr": 0.0,
+          "model_lr": 1e-05
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "start_step": 2301,
+      "end_step": 3300,
+      "new_virtual_groups": [
+        11,
+        7,
+        6,
+        13,
+        4
+      ],
+      "new_groups": [
+        {
+          "virtual_group_id": 11,
+          "virtual_environment": "door-3u-4d_lerobot__z1",
+          "physical_environment_index": 5,
+          "physical_environment": "door-3u-4d_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 7,
+          "virtual_environment": "door-2u-1d_lerobot__z1",
+          "physical_environment_index": 3,
+          "physical_environment": "door-2u-1d_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 6,
+          "virtual_environment": "door-2u-1d_lerobot__z0",
+          "physical_environment_index": 3,
+          "physical_environment": "door-2u-1d_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 13,
+          "virtual_environment": "door-3u_lerobot__z1",
+          "physical_environment_index": 6,
+          "physical_environment": "door-3u_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 4,
+          "virtual_environment": "door-12u-Half_lerobot__z0",
+          "physical_environment_index": 2,
+          "physical_environment": "door-12u-Half_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        }
+      ],
+      "active_virtual_groups": [
+        0,
+        5,
+        10,
+        14,
+        19,
+        8,
+        12,
+        3,
+        16,
+        9,
+        11,
+        7,
+        6,
+        13,
+        4
+      ],
+      "phases": [
+        {
+          "phase": "new_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "all_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "model",
+          "steps": 200,
+          "c_lr": 0.0,
+          "model_lr": 1e-05
+        },
+        {
+          "phase": "all_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "model",
+          "steps": 200,
+          "c_lr": 0.0,
+          "model_lr": 1e-05
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "start_step": 3301,
+      "end_step": 4300,
+      "new_virtual_groups": [
+        15,
+        2,
+        17,
+        1,
+        18
+      ],
+      "new_groups": [
+        {
+          "virtual_group_id": 15,
+          "virtual_environment": "door-4d_lerobot__z1",
+          "physical_environment_index": 7,
+          "physical_environment": "door-4d_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 2,
+          "virtual_environment": "door-12u-Half-11d-Half_lerobot__z0",
+          "physical_environment_index": 1,
+          "physical_environment": "door-12u-Half-11d-Half_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 17,
+          "virtual_environment": "door-6u-7d_lerobot__z1",
+          "physical_environment_index": 8,
+          "physical_environment": "door-6u-7d_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 1,
+          "virtual_environment": "door-0_lerobot__z1",
+          "physical_environment_index": 0,
+          "physical_environment": "door-0_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        },
+        {
+          "virtual_group_id": 18,
+          "virtual_environment": "door-6u-8d_lerobot__z0",
+          "physical_environment_index": 9,
+          "physical_environment": "door-6u-8d_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_train_chunks_of_physical_environment"
+        }
+      ],
+      "active_virtual_groups": [
+        0,
+        5,
+        10,
+        14,
+        19,
+        8,
+        12,
+        3,
+        16,
+        9,
+        11,
+        7,
+        6,
+        13,
+        4,
+        15,
+        2,
+        17,
+        1,
+        18
+      ],
+      "phases": [
+        {
+          "phase": "new_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "all_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "model",
+          "steps": 200,
+          "c_lr": 0.0,
+          "model_lr": 1e-05
+        },
+        {
+          "phase": "all_context",
+          "steps": 200,
+          "c_lr": 0.03,
+          "model_lr": 0.0
+        },
+        {
+          "phase": "model",
+          "steps": 200,
+          "c_lr": 0.0,
+          "model_lr": 1e-05
+        }
+      ]
+    }
+  ],
+  "iterative_start_step": 4301,
+  "iterative_phases": [
+    "all_context_200_steps_lr003",
+    "model_200_steps_lr1e-5"
+  ],
+  "last_step": 5500,
+  "initial_c_dim": 32,
+  "batch_per_gpu": "3 virtual groups x 8 episodes/chunks",
+  "physical_environment_replicas_can_cooccur_in_batch": true
+}

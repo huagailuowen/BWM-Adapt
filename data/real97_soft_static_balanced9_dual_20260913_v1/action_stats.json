@@ -1,0 +1,45 @@
+{
+  "eef_target": {
+    "min": [
+      -0.20435287058353424,
+      0.2061397284269333,
+      0.12047181278467178,
+      -0.020023271441459656,
+      0.6737086176872253,
+      -0.5975134968757629,
+      0.012411998584866524,
+      0.00039999998989515007
+    ],
+    "max": [
+      -0.19937872886657715,
+      0.21148189902305603,
+      0.12596167623996735,
+      0.02952413447201252,
+      0.9993240237236023,
+      0.7371227145195007,
+      0.048775043338537216,
+      0.00039999998989515007
+    ],
+    "quaternion_reference_wxyz": [
+      0.017415737733244896,
+      0.8290237784385681,
+      0.5568536520004272,
+      0.048273347318172455
+    ],
+    "source": "all native frames of 146 selected, eligible training episodes only",
+    "source_field": "action",
+    "layout": [
+      "x",
+      "y",
+      "z",
+      "qw",
+      "qx",
+      "qy",
+      "qz",
+      "gripper_width"
+    ],
+    "quaternion_policy": "unit norm; first sign against fixed training reference; causal temporal sign continuity",
+    "constant_channels": "zero",
+    "packing": "8 target channels first, then 6 zeros"
+  }
+}

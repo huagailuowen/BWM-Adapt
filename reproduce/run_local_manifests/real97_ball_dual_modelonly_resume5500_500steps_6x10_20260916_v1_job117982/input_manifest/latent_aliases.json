@@ -1,0 +1,148 @@
+{
+  "task": "ball",
+  "records": [
+    {
+      "virtual_group_id": 0,
+      "virtual_environment": "ball-0_lerobot__z0",
+      "physical_environment_index": 0,
+      "physical_environment": "ball-0_lerobot",
+      "latent_replica": 0,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 1,
+      "virtual_environment": "ball-0_lerobot__z1",
+      "physical_environment_index": 0,
+      "physical_environment": "ball-0_lerobot",
+      "latent_replica": 1,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 2,
+      "virtual_environment": "ball-1_lerobot__z0",
+      "physical_environment_index": 1,
+      "physical_environment": "ball-1_lerobot",
+      "latent_replica": 0,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 3,
+      "virtual_environment": "ball-1_lerobot__z1",
+      "physical_environment_index": 1,
+      "physical_environment": "ball-1_lerobot",
+      "latent_replica": 1,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 4,
+      "virtual_environment": "ball-1dot5_lerobot__z0",
+      "physical_environment_index": 2,
+      "physical_environment": "ball-1dot5_lerobot",
+      "latent_replica": 0,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 5,
+      "virtual_environment": "ball-1dot5_lerobot__z1",
+      "physical_environment_index": 2,
+      "physical_environment": "ball-1dot5_lerobot",
+      "latent_replica": 1,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 6,
+      "virtual_environment": "ball-2_lerobot__z0",
+      "physical_environment_index": 3,
+      "physical_environment": "ball-2_lerobot",
+      "latent_replica": 0,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 7,
+      "virtual_environment": "ball-2_lerobot__z1",
+      "physical_environment_index": 3,
+      "physical_environment": "ball-2_lerobot",
+      "latent_replica": 1,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 8,
+      "virtual_environment": "ball-3_lerobot__z0",
+      "physical_environment_index": 4,
+      "physical_environment": "ball-3_lerobot",
+      "latent_replica": 0,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 9,
+      "virtual_environment": "ball-3_lerobot__z1",
+      "physical_environment_index": 4,
+      "physical_environment": "ball-3_lerobot",
+      "latent_replica": 1,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 10,
+      "virtual_environment": "ball-4_lerobot__z0",
+      "physical_environment_index": 5,
+      "physical_environment": "ball-4_lerobot",
+      "latent_replica": 0,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 11,
+      "virtual_environment": "ball-4_lerobot__z1",
+      "physical_environment_index": 5,
+      "physical_environment": "ball-4_lerobot",
+      "latent_replica": 1,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 12,
+      "virtual_environment": "ball-7_lerobot__z0",
+      "physical_environment_index": 6,
+      "physical_environment": "ball-7_lerobot",
+      "latent_replica": 0,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 13,
+      "virtual_environment": "ball-7_lerobot__z1",
+      "physical_environment_index": 6,
+      "physical_environment": "ball-7_lerobot",
+      "latent_replica": 1,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 14,
+      "virtual_environment": "ball-9_lerobot__z0",
+      "physical_environment_index": 7,
+      "physical_environment": "ball-9_lerobot",
+      "latent_replica": 0,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    },
+    {
+      "virtual_group_id": 15,
+      "virtual_environment": "ball-9_lerobot__z1",
+      "physical_environment_index": 7,
+      "physical_environment": "ball-9_lerobot",
+      "latent_replica": 1,
+      "chunk_pool": "all_train_chunks_of_physical_environment"
+    }
+  ],
+  "independent_initialization": "each_coordinate_iid_uniform_minus1_plus1",
+  "independent_trainable_table_rows": true,
+  "same_physical_environment_replicas_share_all_train_data": true,
+  "data_partition_between_replicas": false,
+  "physical_train_chunks_by_environment": {
+    "0": 790,
+    "1": 791,
+    "2": 795,
+    "3": 820,
+    "4": 790,
+    "5": 793,
+    "6": 787,
+    "7": 797
+  },
+  "source_manifest": "/hai/scratch/cyzhou05/projects/TTT-Physics/repos/BWM-Adapt/data/real97_ball_target_20260909_v2"
+}

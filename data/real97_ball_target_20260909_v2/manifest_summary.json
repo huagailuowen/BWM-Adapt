@@ -1,0 +1,59 @@
+{
+  "task": "ball",
+  "dataset_base_path": "/afs/ir/users/c/y/cyzhou05/TTT-Physics/datasets_real/ball_friction_9_7_crop",
+  "version": "20260909_v2",
+  "train_manifest_sha256": "81572f04426d25e8741f1c002c1080709693fcf7a2a0012fe1d4770f1e868ccb",
+  "environment_ids": {
+    "ball-0_lerobot": 0,
+    "ball-1_lerobot": 1,
+    "ball-1dot5_lerobot": 2,
+    "ball-2_lerobot": 3,
+    "ball-3_lerobot": 4,
+    "ball-4_lerobot": 5,
+    "ball-7_lerobot": 6,
+    "ball-9_lerobot": 7
+  },
+  "train_episodes_per_environment": {
+    "ball-0_lerobot": 30,
+    "ball-1_lerobot": 30,
+    "ball-1dot5_lerobot": 30,
+    "ball-2_lerobot": 30,
+    "ball-3_lerobot": 30,
+    "ball-4_lerobot": 30,
+    "ball-7_lerobot": 30,
+    "ball-9_lerobot": 30
+  },
+  "episode_counts": {
+    "test": 80,
+    "train": 240
+  },
+  "chunk_counts": {
+    "train": 6363,
+    "test": 2146,
+    "ood": 0
+  },
+  "action_type": "joint_target",
+  "action_source_fields": [
+    "raw.commanded_target.joint_rad",
+    "raw.commanded_target.arm_sent"
+  ],
+  "ball_pre_return_margin_frames": 2,
+  "door_event_source": null,
+  "model_size_wh": [
+    320,
+    160
+  ],
+  "model_frames": 61,
+  "frame_stride": 1,
+  "padding": "min(start + stride*k, episode_length-1) for both video and target",
+  "batch_per_gpu": [
+    3,
+    8
+  ],
+  "curriculum_groups": [
+    4,
+    4
+  ],
+  "fast_ball_precise_branch_fallbacks": [],
+  "heldout_environments": []
+}

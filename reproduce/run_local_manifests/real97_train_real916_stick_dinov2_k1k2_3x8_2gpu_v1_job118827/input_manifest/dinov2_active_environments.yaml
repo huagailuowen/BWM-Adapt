@@ -1,0 +1,22 @@
+selection:
+  active_environment_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+environment_names:
+  stick-L0-R0: 0
+  stick-L0-R1: 1
+  stick-L0-R2: 2
+  stick-L0-R3: 3
+  stick-L0-R4: 4
+  stick-L1-R0: 5
+  stick-L2-R0: 6
+  stick-L3-R0: 7
+  stick-L4-R0: 8
+source: train_only_manifest

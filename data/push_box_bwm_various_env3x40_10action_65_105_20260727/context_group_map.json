@@ -1,0 +1,962 @@
+[
+  {
+    "context_group_id": 0,
+    "environment_group": "env00_mu00",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 0,
+    "physical_friction_mu": 0.002
+  },
+  {
+    "context_group_id": 1,
+    "environment_group": "env00_mu01",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 1,
+    "physical_friction_mu": 0.0052
+  },
+  {
+    "context_group_id": 2,
+    "environment_group": "env00_mu02",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 2,
+    "physical_friction_mu": 0.008400000000000001
+  },
+  {
+    "context_group_id": 3,
+    "environment_group": "env00_mu03",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 3,
+    "physical_friction_mu": 0.011600000000000001
+  },
+  {
+    "context_group_id": 4,
+    "environment_group": "env00_mu04",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 4,
+    "physical_friction_mu": 0.0148
+  },
+  {
+    "context_group_id": 5,
+    "environment_group": "env00_mu05",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 5,
+    "physical_friction_mu": 0.018000000000000002
+  },
+  {
+    "context_group_id": 6,
+    "environment_group": "env00_mu06",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 6,
+    "physical_friction_mu": 0.021200000000000004
+  },
+  {
+    "context_group_id": 7,
+    "environment_group": "env00_mu07",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 7,
+    "physical_friction_mu": 0.024399999999999998
+  },
+  {
+    "context_group_id": 8,
+    "environment_group": "env00_mu08",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 8,
+    "physical_friction_mu": 0.0276
+  },
+  {
+    "context_group_id": 9,
+    "environment_group": "env00_mu09",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 9,
+    "physical_friction_mu": 0.0308
+  },
+  {
+    "context_group_id": 10,
+    "environment_group": "env00_mu10",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 10,
+    "physical_friction_mu": 0.034
+  },
+  {
+    "context_group_id": 11,
+    "environment_group": "env00_mu11",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 11,
+    "physical_friction_mu": 0.037200000000000004
+  },
+  {
+    "context_group_id": 12,
+    "environment_group": "env00_mu12",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 12,
+    "physical_friction_mu": 0.040400000000000005
+  },
+  {
+    "context_group_id": 13,
+    "environment_group": "env00_mu13",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 13,
+    "physical_friction_mu": 0.04360000000000001
+  },
+  {
+    "context_group_id": 14,
+    "environment_group": "env00_mu14",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 14,
+    "physical_friction_mu": 0.0468
+  },
+  {
+    "context_group_id": 15,
+    "environment_group": "env00_mu15",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 15,
+    "physical_friction_mu": 0.05
+  },
+  {
+    "context_group_id": 16,
+    "environment_group": "env00_mu16",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 16,
+    "physical_friction_mu": 0.055
+  },
+  {
+    "context_group_id": 17,
+    "environment_group": "env00_mu17",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 17,
+    "physical_friction_mu": 0.06
+  },
+  {
+    "context_group_id": 18,
+    "environment_group": "env00_mu18",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 18,
+    "physical_friction_mu": 0.065
+  },
+  {
+    "context_group_id": 19,
+    "environment_group": "env00_mu19",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 19,
+    "physical_friction_mu": 0.07
+  },
+  {
+    "context_group_id": 20,
+    "environment_group": "env00_mu20",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 20,
+    "physical_friction_mu": 0.075
+  },
+  {
+    "context_group_id": 21,
+    "environment_group": "env00_mu21",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 21,
+    "physical_friction_mu": 0.08
+  },
+  {
+    "context_group_id": 22,
+    "environment_group": "env00_mu22",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 22,
+    "physical_friction_mu": 0.08499999999999999
+  },
+  {
+    "context_group_id": 23,
+    "environment_group": "env00_mu23",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 23,
+    "physical_friction_mu": 0.09
+  },
+  {
+    "context_group_id": 24,
+    "environment_group": "env00_mu24",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 24,
+    "physical_friction_mu": 0.095
+  },
+  {
+    "context_group_id": 25,
+    "environment_group": "env00_mu25",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 25,
+    "physical_friction_mu": 0.09999999999999999
+  },
+  {
+    "context_group_id": 26,
+    "environment_group": "env00_mu26",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 26,
+    "physical_friction_mu": 0.105
+  },
+  {
+    "context_group_id": 27,
+    "environment_group": "env00_mu27",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 27,
+    "physical_friction_mu": 0.10999999999999999
+  },
+  {
+    "context_group_id": 28,
+    "environment_group": "env00_mu28",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 28,
+    "physical_friction_mu": 0.11499999999999999
+  },
+  {
+    "context_group_id": 29,
+    "environment_group": "env00_mu29",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 29,
+    "physical_friction_mu": 0.12
+  },
+  {
+    "context_group_id": 30,
+    "environment_group": "env00_mu30",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 30,
+    "physical_friction_mu": 0.12499999999999999
+  },
+  {
+    "context_group_id": 31,
+    "environment_group": "env00_mu31",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 31,
+    "physical_friction_mu": 0.13
+  },
+  {
+    "context_group_id": 32,
+    "environment_group": "env00_mu32",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 32,
+    "physical_friction_mu": 0.135
+  },
+  {
+    "context_group_id": 33,
+    "environment_group": "env00_mu33",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 33,
+    "physical_friction_mu": 0.13999999999999999
+  },
+  {
+    "context_group_id": 34,
+    "environment_group": "env00_mu34",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 34,
+    "physical_friction_mu": 0.145
+  },
+  {
+    "context_group_id": 35,
+    "environment_group": "env00_mu35",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 35,
+    "physical_friction_mu": 0.15
+  },
+  {
+    "context_group_id": 36,
+    "environment_group": "env00_mu36",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 36,
+    "physical_friction_mu": 0.1625
+  },
+  {
+    "context_group_id": 37,
+    "environment_group": "env00_mu37",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 37,
+    "physical_friction_mu": 0.175
+  },
+  {
+    "context_group_id": 38,
+    "environment_group": "env00_mu38",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 38,
+    "physical_friction_mu": 0.1875
+  },
+  {
+    "context_group_id": 39,
+    "environment_group": "env00_mu39",
+    "environment_id": "env00_official_hope_butter_classic_wood",
+    "environment_index": 0,
+    "mu_index": 39,
+    "physical_friction_mu": 0.2
+  },
+  {
+    "context_group_id": 40,
+    "environment_group": "env01_mu00",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 0,
+    "physical_friction_mu": 0.002
+  },
+  {
+    "context_group_id": 41,
+    "environment_group": "env01_mu01",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 1,
+    "physical_friction_mu": 0.0052
+  },
+  {
+    "context_group_id": 42,
+    "environment_group": "env01_mu02",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 2,
+    "physical_friction_mu": 0.008400000000000001
+  },
+  {
+    "context_group_id": 43,
+    "environment_group": "env01_mu03",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 3,
+    "physical_friction_mu": 0.011600000000000001
+  },
+  {
+    "context_group_id": 44,
+    "environment_group": "env01_mu04",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 4,
+    "physical_friction_mu": 0.0148
+  },
+  {
+    "context_group_id": 45,
+    "environment_group": "env01_mu05",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 5,
+    "physical_friction_mu": 0.018000000000000002
+  },
+  {
+    "context_group_id": 46,
+    "environment_group": "env01_mu06",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 6,
+    "physical_friction_mu": 0.021200000000000004
+  },
+  {
+    "context_group_id": 47,
+    "environment_group": "env01_mu07",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 7,
+    "physical_friction_mu": 0.024399999999999998
+  },
+  {
+    "context_group_id": 48,
+    "environment_group": "env01_mu08",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 8,
+    "physical_friction_mu": 0.0276
+  },
+  {
+    "context_group_id": 49,
+    "environment_group": "env01_mu09",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 9,
+    "physical_friction_mu": 0.0308
+  },
+  {
+    "context_group_id": 50,
+    "environment_group": "env01_mu10",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 10,
+    "physical_friction_mu": 0.034
+  },
+  {
+    "context_group_id": 51,
+    "environment_group": "env01_mu11",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 11,
+    "physical_friction_mu": 0.037200000000000004
+  },
+  {
+    "context_group_id": 52,
+    "environment_group": "env01_mu12",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 12,
+    "physical_friction_mu": 0.040400000000000005
+  },
+  {
+    "context_group_id": 53,
+    "environment_group": "env01_mu13",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 13,
+    "physical_friction_mu": 0.04360000000000001
+  },
+  {
+    "context_group_id": 54,
+    "environment_group": "env01_mu14",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 14,
+    "physical_friction_mu": 0.0468
+  },
+  {
+    "context_group_id": 55,
+    "environment_group": "env01_mu15",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 15,
+    "physical_friction_mu": 0.05
+  },
+  {
+    "context_group_id": 56,
+    "environment_group": "env01_mu16",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 16,
+    "physical_friction_mu": 0.055
+  },
+  {
+    "context_group_id": 57,
+    "environment_group": "env01_mu17",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 17,
+    "physical_friction_mu": 0.06
+  },
+  {
+    "context_group_id": 58,
+    "environment_group": "env01_mu18",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 18,
+    "physical_friction_mu": 0.065
+  },
+  {
+    "context_group_id": 59,
+    "environment_group": "env01_mu19",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 19,
+    "physical_friction_mu": 0.07
+  },
+  {
+    "context_group_id": 60,
+    "environment_group": "env01_mu20",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 20,
+    "physical_friction_mu": 0.075
+  },
+  {
+    "context_group_id": 61,
+    "environment_group": "env01_mu21",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 21,
+    "physical_friction_mu": 0.08
+  },
+  {
+    "context_group_id": 62,
+    "environment_group": "env01_mu22",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 22,
+    "physical_friction_mu": 0.08499999999999999
+  },
+  {
+    "context_group_id": 63,
+    "environment_group": "env01_mu23",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 23,
+    "physical_friction_mu": 0.09
+  },
+  {
+    "context_group_id": 64,
+    "environment_group": "env01_mu24",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 24,
+    "physical_friction_mu": 0.095
+  },
+  {
+    "context_group_id": 65,
+    "environment_group": "env01_mu25",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 25,
+    "physical_friction_mu": 0.09999999999999999
+  },
+  {
+    "context_group_id": 66,
+    "environment_group": "env01_mu26",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 26,
+    "physical_friction_mu": 0.105
+  },
+  {
+    "context_group_id": 67,
+    "environment_group": "env01_mu27",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 27,
+    "physical_friction_mu": 0.10999999999999999
+  },
+  {
+    "context_group_id": 68,
+    "environment_group": "env01_mu28",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 28,
+    "physical_friction_mu": 0.11499999999999999
+  },
+  {
+    "context_group_id": 69,
+    "environment_group": "env01_mu29",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 29,
+    "physical_friction_mu": 0.12
+  },
+  {
+    "context_group_id": 70,
+    "environment_group": "env01_mu30",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 30,
+    "physical_friction_mu": 0.12499999999999999
+  },
+  {
+    "context_group_id": 71,
+    "environment_group": "env01_mu31",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 31,
+    "physical_friction_mu": 0.13
+  },
+  {
+    "context_group_id": 72,
+    "environment_group": "env01_mu32",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 32,
+    "physical_friction_mu": 0.135
+  },
+  {
+    "context_group_id": 73,
+    "environment_group": "env01_mu33",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 33,
+    "physical_friction_mu": 0.13999999999999999
+  },
+  {
+    "context_group_id": 74,
+    "environment_group": "env01_mu34",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 34,
+    "physical_friction_mu": 0.145
+  },
+  {
+    "context_group_id": 75,
+    "environment_group": "env01_mu35",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 35,
+    "physical_friction_mu": 0.15
+  },
+  {
+    "context_group_id": 76,
+    "environment_group": "env01_mu36",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 36,
+    "physical_friction_mu": 0.1625
+  },
+  {
+    "context_group_id": 77,
+    "environment_group": "env01_mu37",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 37,
+    "physical_friction_mu": 0.175
+  },
+  {
+    "context_group_id": 78,
+    "environment_group": "env01_mu38",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 38,
+    "physical_friction_mu": 0.1875
+  },
+  {
+    "context_group_id": 79,
+    "environment_group": "env01_mu39",
+    "environment_id": "env01_official_hope_cream_cheese_brick",
+    "environment_index": 1,
+    "mu_index": 39,
+    "physical_friction_mu": 0.2
+  },
+  {
+    "context_group_id": 80,
+    "environment_group": "env02_mu00",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 0,
+    "physical_friction_mu": 0.002
+  },
+  {
+    "context_group_id": 81,
+    "environment_group": "env02_mu01",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 1,
+    "physical_friction_mu": 0.0052
+  },
+  {
+    "context_group_id": 82,
+    "environment_group": "env02_mu02",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 2,
+    "physical_friction_mu": 0.008400000000000001
+  },
+  {
+    "context_group_id": 83,
+    "environment_group": "env02_mu03",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 3,
+    "physical_friction_mu": 0.011600000000000001
+  },
+  {
+    "context_group_id": 84,
+    "environment_group": "env02_mu04",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 4,
+    "physical_friction_mu": 0.0148
+  },
+  {
+    "context_group_id": 85,
+    "environment_group": "env02_mu05",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 5,
+    "physical_friction_mu": 0.018000000000000002
+  },
+  {
+    "context_group_id": 86,
+    "environment_group": "env02_mu06",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 6,
+    "physical_friction_mu": 0.021200000000000004
+  },
+  {
+    "context_group_id": 87,
+    "environment_group": "env02_mu07",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 7,
+    "physical_friction_mu": 0.024399999999999998
+  },
+  {
+    "context_group_id": 88,
+    "environment_group": "env02_mu08",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 8,
+    "physical_friction_mu": 0.0276
+  },
+  {
+    "context_group_id": 89,
+    "environment_group": "env02_mu09",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 9,
+    "physical_friction_mu": 0.0308
+  },
+  {
+    "context_group_id": 90,
+    "environment_group": "env02_mu10",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 10,
+    "physical_friction_mu": 0.034
+  },
+  {
+    "context_group_id": 91,
+    "environment_group": "env02_mu11",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 11,
+    "physical_friction_mu": 0.037200000000000004
+  },
+  {
+    "context_group_id": 92,
+    "environment_group": "env02_mu12",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 12,
+    "physical_friction_mu": 0.040400000000000005
+  },
+  {
+    "context_group_id": 93,
+    "environment_group": "env02_mu13",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 13,
+    "physical_friction_mu": 0.04360000000000001
+  },
+  {
+    "context_group_id": 94,
+    "environment_group": "env02_mu14",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 14,
+    "physical_friction_mu": 0.0468
+  },
+  {
+    "context_group_id": 95,
+    "environment_group": "env02_mu15",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 15,
+    "physical_friction_mu": 0.05
+  },
+  {
+    "context_group_id": 96,
+    "environment_group": "env02_mu16",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 16,
+    "physical_friction_mu": 0.055
+  },
+  {
+    "context_group_id": 97,
+    "environment_group": "env02_mu17",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 17,
+    "physical_friction_mu": 0.06
+  },
+  {
+    "context_group_id": 98,
+    "environment_group": "env02_mu18",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 18,
+    "physical_friction_mu": 0.065
+  },
+  {
+    "context_group_id": 99,
+    "environment_group": "env02_mu19",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 19,
+    "physical_friction_mu": 0.07
+  },
+  {
+    "context_group_id": 100,
+    "environment_group": "env02_mu20",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 20,
+    "physical_friction_mu": 0.075
+  },
+  {
+    "context_group_id": 101,
+    "environment_group": "env02_mu21",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 21,
+    "physical_friction_mu": 0.08
+  },
+  {
+    "context_group_id": 102,
+    "environment_group": "env02_mu22",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 22,
+    "physical_friction_mu": 0.08499999999999999
+  },
+  {
+    "context_group_id": 103,
+    "environment_group": "env02_mu23",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 23,
+    "physical_friction_mu": 0.09
+  },
+  {
+    "context_group_id": 104,
+    "environment_group": "env02_mu24",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 24,
+    "physical_friction_mu": 0.095
+  },
+  {
+    "context_group_id": 105,
+    "environment_group": "env02_mu25",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 25,
+    "physical_friction_mu": 0.09999999999999999
+  },
+  {
+    "context_group_id": 106,
+    "environment_group": "env02_mu26",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 26,
+    "physical_friction_mu": 0.105
+  },
+  {
+    "context_group_id": 107,
+    "environment_group": "env02_mu27",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 27,
+    "physical_friction_mu": 0.10999999999999999
+  },
+  {
+    "context_group_id": 108,
+    "environment_group": "env02_mu28",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 28,
+    "physical_friction_mu": 0.11499999999999999
+  },
+  {
+    "context_group_id": 109,
+    "environment_group": "env02_mu29",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 29,
+    "physical_friction_mu": 0.12
+  },
+  {
+    "context_group_id": 110,
+    "environment_group": "env02_mu30",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 30,
+    "physical_friction_mu": 0.12499999999999999
+  },
+  {
+    "context_group_id": 111,
+    "environment_group": "env02_mu31",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 31,
+    "physical_friction_mu": 0.13
+  },
+  {
+    "context_group_id": 112,
+    "environment_group": "env02_mu32",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 32,
+    "physical_friction_mu": 0.135
+  },
+  {
+    "context_group_id": 113,
+    "environment_group": "env02_mu33",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 33,
+    "physical_friction_mu": 0.13999999999999999
+  },
+  {
+    "context_group_id": 114,
+    "environment_group": "env02_mu34",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 34,
+    "physical_friction_mu": 0.145
+  },
+  {
+    "context_group_id": 115,
+    "environment_group": "env02_mu35",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 35,
+    "physical_friction_mu": 0.15
+  },
+  {
+    "context_group_id": 116,
+    "environment_group": "env02_mu36",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 36,
+    "physical_friction_mu": 0.1625
+  },
+  {
+    "context_group_id": 117,
+    "environment_group": "env02_mu37",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 37,
+    "physical_friction_mu": 0.175
+  },
+  {
+    "context_group_id": 118,
+    "environment_group": "env02_mu38",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 38,
+    "physical_friction_mu": 0.1875
+  },
+  {
+    "context_group_id": 119,
+    "environment_group": "env02_mu39",
+    "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+    "environment_index": 2,
+    "mu_index": 39,
+    "physical_friction_mu": 0.2
+  }
+]

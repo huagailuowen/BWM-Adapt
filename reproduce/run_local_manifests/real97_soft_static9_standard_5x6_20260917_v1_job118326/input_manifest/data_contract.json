@@ -1,0 +1,44 @@
+{
+  "version": "soft_static_balanced9_baselines_20260914_v1",
+  "source_manifest": "/hai/scratch/cyzhou05/projects/TTT-Physics/repos/BWM-Adapt/data/real97_soft_static_balanced9_dual_20260913_v1",
+  "source_train_manifest_sha256": "16d826037b8a9757954b4bdb0a910a182879f9760c2400d48bc864d837ef9663",
+  "environments": [
+    "soft-1l",
+    "soft-2l",
+    "soft-4l",
+    "soft-1r",
+    "soft-7r",
+    "soft-5r",
+    "soft-2m",
+    "soft-6m",
+    "soft-8"
+  ],
+  "latent_replicas": false,
+  "training_only": true,
+  "eligible_train_episodes": 146,
+  "heldout_test_episodes": 18,
+  "sampling": "each_rank_uniform_5_env_then_6_distinct_episodes_then_legal_window",
+  "num_history_frames": 1,
+  "num_frames": 33,
+  "frame_stride": 3,
+  "action": "CanonicalTargetEEF: eight normalized target coordinates plus six zeros",
+  "normalization_reused_from_ours": true,
+  "batch_per_gpu": [
+    5,
+    6
+  ],
+  "gpus": 2,
+  "global_sampled_chunks_per_update": 60,
+  "dino_support_k_choices": [
+    1,
+    2
+  ],
+  "dino_queries": "remaining four or five episodes",
+  "ttt": "one shuffled six-chunk write-then-predict stream per environment",
+  "curriculum": null,
+  "ROI": false,
+  "lighting_probability": 0.7,
+  "allocation_checkpoint_seconds": 84600,
+  "checkpoint_keep_last": 2,
+  "protected_checkpoint_step": 2300
+}

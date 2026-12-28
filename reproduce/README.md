@@ -31,6 +31,15 @@ the base checkpoint `ckpt/BLM/step-12000.safetensors`, and the Python env.
 
 ## Per checkpoint
 
+**Exact training manifests for all 62 released checkpoints** (13 Ours, 33 baselines, 9 ablations, 12 rebuttal):
+`reproduce/MANIFESTS.tsv` maps each checkpoint to the manifest it was trained on. Shared manifests are under
+`data/<name>/`; manifests that a launcher generated inside its run directory are copied to
+`reproduce/run_local_manifests/<run>/` (copy them back to `outputs/<run>/` and replace the absolute
+prefix `/hai/scratch/cyzhou05/projects/TTT-Physics/repos/BWM-Adapt` or `/afs/ir/users/c/y/cyzhou05/TTT-Physics/repos/BWM-Adapt`
+with your repo root). The launch files of the canonical Mass x Friction oracle run (job 161431), which lived outside
+the repo, are in `reproduce/rebuttal_mass_friction_oracle_161431/`. The same files are on ModelScope
+`huagailuowen/T2-z-ckpt/manifests/`.
+
 Trainer commit = version of `scripts/train_stage1_grouped_context.py` current
 when the job started (HEAD is newer; older versions are in git history).
 

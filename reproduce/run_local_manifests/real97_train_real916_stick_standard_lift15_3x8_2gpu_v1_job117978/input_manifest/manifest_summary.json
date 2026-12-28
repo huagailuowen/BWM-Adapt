@@ -1,0 +1,50 @@
+{
+  "task": "stick916",
+  "version": "lift15_driftstable_v1",
+  "dataset_base_path": "/afs/ir/users/c/y/cyzhou05/TTT-Physics/datasets_real/stick_balance_2026-09-16",
+  "source_metadata_sha256": "9d1df0ed06c25049093a7ba2dfe4a589352f66fa019af75e70c781e828d5c96f",
+  "train_manifest_sha256": "04994a979f217466556653719109bdd8861384167f41cc76d0483e5acf78fffa",
+  "environment_ids": {
+    "stick-L0-R0": 0,
+    "stick-L0-R1": 1,
+    "stick-L0-R2": 2,
+    "stick-L0-R3": 3,
+    "stick-L0-R4": 4,
+    "stick-L1-R0": 5,
+    "stick-L2-R0": 6,
+    "stick-L3-R0": 7,
+    "stick-L4-R0": 8
+  },
+  "episode_counts": {
+    "test": 45,
+    "train": 421
+  },
+  "drift_episode_counts": {
+    "train": 106,
+    "test": 7
+  },
+  "chunk_counts": {
+    "train": 11241,
+    "test": 1283
+  },
+  "model_size_wh": [
+    256,
+    192
+  ],
+  "model_frames": 33,
+  "frame_stride": 3,
+  "action_type": "eef_target",
+  "batch_per_gpu": [
+    3,
+    8
+  ],
+  "curriculum_groups": [
+    5,
+    4
+  ],
+  "drift_sampling": "stable Lift only; no General",
+  "other_sampling": "30% General, 70% Lift [max(0,a-15),a]",
+  "padding_loss": "omit condition and any future VAE temporal block containing padded frames",
+  "light_augmentation_probability": 0.7,
+  "light_gradient_abs_max": 0.08
+}

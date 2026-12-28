@@ -1,0 +1,273 @@
+{
+  "environment": "stick-L2-R0",
+  "dataset": "stick-L2-R0_lerobot",
+  "total_episodes": 45,
+  "train_count": 40,
+  "test_count": 5,
+  "selected_test_episodes": [
+    {
+      "source_episode_index": 34,
+      "episode_index": 33,
+      "source_episode": "episode_000034",
+      "frames": 103,
+      "recording_visit": 3,
+      "started_utc": "2026-09-16T18:15:06.204773+00:00",
+      "session": "session_20260916T181406Z_huagailuowen_64d6e8be",
+      "split": "test",
+      "outcome": "balanced",
+      "segments": [
+        {
+          "label": "lift",
+          "start_frame": 6,
+          "end_frame_exclusive": 86
+        }
+      ],
+      "support_fraction": 0.3299682310737736,
+      "angle_change_deg": -1.1320639962210644,
+      "left_rise_px": 26.117859688279566,
+      "right_rise_px": 36.82545313638428,
+      "final_angle_spread": 0.07559627928084645,
+      "vision_ok": true,
+      "lift_start": 5,
+      "response_end": 102,
+      "role": "balanced_1"
+    },
+    {
+      "source_episode_index": 22,
+      "episode_index": 21,
+      "source_episode": "episode_000022",
+      "frames": 142,
+      "recording_visit": 2,
+      "started_utc": "2026-09-16T00:26:59.643848+00:00",
+      "session": "session_20260916T002449Z_huagailuowen_f51de540",
+      "split": "test",
+      "outcome": "balanced",
+      "segments": [
+        {
+          "label": "lift",
+          "start_frame": 8,
+          "end_frame_exclusive": 113
+        }
+      ],
+      "support_fraction": 0.33677801456270884,
+      "angle_change_deg": -0.9867808845574872,
+      "left_rise_px": 20.488540028085197,
+      "right_rise_px": 29.87351663463801,
+      "final_angle_spread": 0.0535540635539391,
+      "vision_ok": true,
+      "lift_start": 7,
+      "response_end": 131,
+      "role": "balanced_2"
+    },
+    {
+      "source_episode_index": 25,
+      "episode_index": 24,
+      "source_episode": "episode_000025",
+      "frames": 121,
+      "recording_visit": 2,
+      "started_utc": "2026-09-16T00:27:58.632766+00:00",
+      "session": "session_20260916T002449Z_huagailuowen_f51de540",
+      "split": "test",
+      "outcome": "left_down",
+      "segments": [
+        {
+          "label": "lift",
+          "start_frame": 9,
+          "end_frame_exclusive": 105
+        }
+      ],
+      "support_fraction": 0.5112167813784773,
+      "angle_change_deg": -6.0182883916822245,
+      "left_rise_px": 4.899361459705801,
+      "right_rise_px": 56.3786396759038,
+      "final_angle_spread": 0.15323512350778223,
+      "vision_ok": true,
+      "lift_start": 8,
+      "response_end": 120,
+      "role": "left_down"
+    },
+    {
+      "source_episode_index": 13,
+      "episode_index": 12,
+      "source_episode": "episode_000013",
+      "frames": 119,
+      "recording_visit": 1,
+      "started_utc": "2026-09-15T22:43:09.739791+00:00",
+      "session": "session_20260915T223816Z_huagailuowen_944e1bed",
+      "split": "test",
+      "outcome": "left_down",
+      "segments": [
+        {
+          "label": "lift",
+          "start_frame": 8,
+          "end_frame_exclusive": 108
+        }
+      ],
+      "support_fraction": 0.6268297457200992,
+      "angle_change_deg": -5.848833783849278,
+      "left_rise_px": 3.9969636837508915,
+      "right_rise_px": 53.3504300591118,
+      "final_angle_spread": 0.04097226099475115,
+      "vision_ok": true,
+      "lift_start": 7,
+      "response_end": 118,
+      "role": "random_1"
+    },
+    {
+      "source_episode_index": 2,
+      "episode_index": 1,
+      "source_episode": "episode_000002",
+      "frames": 117,
+      "recording_visit": 1,
+      "started_utc": "2026-09-15T22:39:15.393009+00:00",
+      "session": "session_20260915T223816Z_huagailuowen_944e1bed",
+      "split": "test",
+      "outcome": "right_down",
+      "segments": [
+        {
+          "label": "lift",
+          "start_frame": 6,
+          "end_frame_exclusive": 94
+        }
+      ],
+      "support_fraction": 0.21737850553020432,
+      "angle_change_deg": 4.871466271916514,
+      "left_rise_px": 40.62987140846087,
+      "right_rise_px": 1.583179814845039,
+      "final_angle_spread": 0.05129278085522082,
+      "vision_ok": true,
+      "lift_start": 5,
+      "response_end": 112,
+      "role": "right_down"
+    }
+  ],
+  "train_episode_indices": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "test_episode_indices": [
+    1,
+    12,
+    21,
+    24,
+    33
+  ],
+  "selection": {
+    "version": "stick-balance-466-boundary-visit-split-20260916-v1",
+    "method": "exhaustive constrained selection, deterministic tie order",
+    "feasible_candidates": 7776,
+    "balanced_test_quota": 2,
+    "protected_train_source_episodes": [
+      4,
+      9,
+      23,
+      38,
+      40,
+      42
+    ],
+    "protected_reasons": {
+      "42": [
+        "balanced support min/max"
+      ],
+      "4": [
+        "balanced support min/max"
+      ],
+      "40": [
+        "left_down support min/max"
+      ],
+      "38": [
+        "left_down support min/max"
+      ],
+      "23": [
+        "right_down support min/max"
+      ],
+      "9": [
+        "right_down support min/max"
+      ]
+    },
+    "score": [
+      -3,
+      0.02503188331937689,
+      0.0017867276496661515,
+      0,
+      4
+    ],
+    "missing_direction_candidates": [],
+    "available_outcome_counts": {
+      "balanced": 10,
+      "left_down": 31,
+      "right_down": 4
+    },
+    "total_batch_counts": {
+      "1": 16,
+      "2": 15,
+      "3": 14
+    },
+    "test_batch_counts": {
+      "1": 2,
+      "2": 2,
+      "3": 1
+    },
+    "previous_test_source_episodes": [
+      2,
+      5,
+      13,
+      25,
+      27
+    ],
+    "test_source_episodes": [
+      2,
+      13,
+      22,
+      25,
+      34
+    ],
+    "random_role_note": "Legacy random_N field now denotes remaining constrained examples, not independent random sampling.",
+    "old_train_now_test": [
+      22
+    ]
+  },
+  "version": "stick-balance-466-boundary-visit-split-20260916-v2-l0r0-two-balanced",
+  "selection_frozen": true,
+  "status": "boundary_preserving_selected",
+  "index_convention": "episode_index zero-based LeRobot; source_episode_index exact source ID",
+  "usage": "Pass explicit train_episode_indices or test_episode_indices via dataset episodes parameter"
+}

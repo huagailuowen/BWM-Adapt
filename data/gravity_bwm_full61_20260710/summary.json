@@ -1,0 +1,22 @@
+{
+  "action_group_field": "action_id (alias of speed_index)",
+  "gravity_group_count": 80,
+  "gravity_is_model_input": false,
+  "group_field": "gravity_mps2",
+  "num_frames": 61,
+  "num_samples": 800,
+  "samples_per_gravity": [
+    10
+  ],
+  "samples_per_speed": [
+    80
+  ],
+  "short_episodes_are_tail_padded": true,
+  "source_root": "/hai/scratch/cyzhou05/projects/TTT-Physics/datasets/gravity/change_gravity_lerobot_v21",
+  "speed_action_count": 10,
+  "trainer_compatibility_group_field": "friction_mu",
+  "valid_frame_range": [
+    20,
+    61
+  ]
+}

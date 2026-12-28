@@ -1,0 +1,57 @@
+{
+  "version": "soft-pull-environment-train-v1-20260913",
+  "status": "approved",
+  "approved_at": "2026-09-13T07:07:10.372935+00:00",
+  "dataset": "/home/yininghong/chenyuan/TTT-physics/repos/real_datasets/soft_pull_9_7_crop_512x256_static",
+  "split_unit": "environment",
+  "train_environments": [
+    "soft-1l",
+    "soft-2l",
+    "soft-4l",
+    "soft-1r",
+    "soft-7r",
+    "soft-5r",
+    "soft-2m",
+    "soft-6m",
+    "soft-8"
+  ],
+  "test_environments": [],
+  "unassigned_environments": [
+    "soft-2r",
+    "soft-3l",
+    "soft-3m",
+    "soft-3r",
+    "soft-4r",
+    "soft-5l",
+    "soft-6l",
+    "soft-6r",
+    "soft-7l",
+    "soft-7m"
+  ],
+  "test_environment_status": "not assigned by this approval; other ten environments are NOT automatically test",
+  "episode_split_file": "TRAIN_TEST_SPLIT.json",
+  "episode_split_policy": "Preserved: two test episodes inside each train environment remain held-out episodes of SEEN environments, not unseen test environments.",
+  "stationary_start_file": "STATIONARY_CHUNK_STARTS.json",
+  "sample_start_field": "valid_33x3_starts",
+  "no_empty_start_fallback": true,
+  "training_loader_modified": false,
+  "counts": {
+    "train_environments": 9,
+    "unassigned_environments": 10,
+    "physical_episodes_in_train_environments": 165,
+    "sampleable_episodes_in_train_environments": 164,
+    "sampleable_train_episodes": 146,
+    "heldout_seen_environment_test_episodes": 18
+  },
+  "quality_exclusions": {
+    "soft-6m": {
+      "lerobot_episode_indices": [
+        10
+      ],
+      "source_episode_indices": [
+        11
+      ],
+      "all_start_frames_disabled": true
+    }
+  }
+}

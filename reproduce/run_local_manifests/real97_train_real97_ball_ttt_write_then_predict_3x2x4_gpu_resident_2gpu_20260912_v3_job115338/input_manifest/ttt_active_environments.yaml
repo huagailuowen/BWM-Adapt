@@ -1,0 +1,20 @@
+environment_names:
+  ball-0_lerobot: 0
+  ball-1_lerobot: 1
+  ball-1dot5_lerobot: 2
+  ball-2_lerobot: 3
+  ball-3_lerobot: 4
+  ball-4_lerobot: 5
+  ball-7_lerobot: 6
+  ball-9_lerobot: 7
+selection:
+  active_environment_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+source: train_only_manifest

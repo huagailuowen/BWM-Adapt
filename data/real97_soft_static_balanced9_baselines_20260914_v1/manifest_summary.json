@@ -1,0 +1,70 @@
+{
+  "task": "soft",
+  "version": "soft_static_balanced9_baselines_20260914_v1",
+  "dataset_base_path": "/afs/ir/users/c/y/cyzhou05/TTT-Physics/datasets_real/soft_pull_9_7_crop_512x256_static",
+  "train_manifest_sha256": "16d826037b8a9757954b4bdb0a910a182879f9760c2400d48bc864d837ef9663",
+  "manifest_hashes": {
+    "train": "16d826037b8a9757954b4bdb0a910a182879f9760c2400d48bc864d837ef9663",
+    "physical_train": "16d826037b8a9757954b4bdb0a910a182879f9760c2400d48bc864d837ef9663",
+    "test": "34d3a6fb922bd07cf397ec78c3299f859d3ebc5226939c832b846f84f88d19e0"
+  },
+  "environment_ids": {
+    "soft-1l": 0,
+    "soft-2l": 1,
+    "soft-4l": 2,
+    "soft-1r": 3,
+    "soft-7r": 4,
+    "soft-5r": 5,
+    "soft-2m": 6,
+    "soft-6m": 7,
+    "soft-8": 8
+  },
+  "selected_physical_environments": [
+    "soft-1l",
+    "soft-2l",
+    "soft-4l",
+    "soft-1r",
+    "soft-7r",
+    "soft-5r",
+    "soft-2m",
+    "soft-6m",
+    "soft-8"
+  ],
+  "physical_environment_count": 9,
+  "train_episodes_per_environment": {
+    "soft-1l": 25,
+    "soft-2l": 16,
+    "soft-4l": 19,
+    "soft-1r": 10,
+    "soft-7r": 18,
+    "soft-5r": 8,
+    "soft-2m": 15,
+    "soft-6m": 17,
+    "soft-8": 18
+  },
+  "episode_counts": {
+    "train": 146,
+    "test": 18
+  },
+  "chunk_counts": {
+    "train": 2680,
+    "test": 277
+  },
+  "source_dataset_cache_identity": {
+    "task": "soft",
+    "version": "soft_static_balanced9_dual_20260913_v1_physical",
+    "train_manifest_sha256": "16d826037b8a9757954b4bdb0a910a182879f9760c2400d48bc864d837ef9663"
+  },
+  "action_type": "eef_target",
+  "batch_per_gpu": [
+    5,
+    6
+  ],
+  "num_history_frames": 1,
+  "num_frames": 33,
+  "frame_stride": 3,
+  "model_size_wh": [
+    320,
+    160
+  ]
+}

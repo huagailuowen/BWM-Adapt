@@ -1,0 +1,23 @@
+{
+  "actions_per_environment": 9,
+  "environments_per_friction_level": [
+    5
+  ],
+  "environments_per_mass_level": [
+    5
+  ],
+  "friction_level_count": 20,
+  "group_fields": [
+    "target_mass_kg",
+    "target_table_friction_mu"
+  ],
+  "joint_environment_count": 100,
+  "mass_level_count": 20,
+  "num_frames": 61,
+  "num_samples": 900,
+  "physical_parameters_are_model_inputs": false,
+  "short_episodes_are_tail_padded": true,
+  "source_root": "/hai/scratch/cyzhou05/projects/TTT-Physics/datasets/mass-fric/libero_two_box_mass_friction_balanced100env_9action_900eps_lerobot_2026-07-18_hai-machine",
+  "trainer_compatibility_group_field": "friction_mu (environment_group_id)",
+  "valid_frames": 60
+}

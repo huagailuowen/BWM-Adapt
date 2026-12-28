@@ -1,0 +1,24 @@
+selection:
+  active_environment_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+environment_names:
+  door-0_lerobot: 0
+  door-12u-Half-11d-Half_lerobot: 1
+  door-12u-Half_lerobot: 2
+  door-2u-1d_lerobot: 3
+  door-2u-4d_lerobot: 4
+  door-3u-4d_lerobot: 5
+  door-3u_lerobot: 6
+  door-4d_lerobot: 7
+  door-6u-7d_lerobot: 8
+  door-6u-8d_lerobot: 9
+source: train_only_manifest

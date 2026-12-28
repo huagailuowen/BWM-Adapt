@@ -1,0 +1,109 @@
+{
+  "task": "ball",
+  "dataset_base_path": "/afs/ir/users/c/y/cyzhou05/TTT-Physics/datasets_real/ball_friction_9_7_crop",
+  "version": "20260912_dual_latent_lr003_v1",
+  "train_manifest_sha256": "79120a95d0e789973bf6d2a5125f48ba907cc0dab1f4ede798b1729b4752c909",
+  "environment_ids": {
+    "ball-0_lerobot__z0": 0,
+    "ball-0_lerobot__z1": 1,
+    "ball-1_lerobot__z0": 2,
+    "ball-1_lerobot__z1": 3,
+    "ball-1dot5_lerobot__z0": 4,
+    "ball-1dot5_lerobot__z1": 5,
+    "ball-2_lerobot__z0": 6,
+    "ball-2_lerobot__z1": 7,
+    "ball-3_lerobot__z0": 8,
+    "ball-3_lerobot__z1": 9,
+    "ball-4_lerobot__z0": 10,
+    "ball-4_lerobot__z1": 11,
+    "ball-7_lerobot__z0": 12,
+    "ball-7_lerobot__z1": 13,
+    "ball-9_lerobot__z0": 14,
+    "ball-9_lerobot__z1": 15
+  },
+  "train_episodes_per_environment": {
+    "ball-0_lerobot__z0": 30,
+    "ball-0_lerobot__z1": 30,
+    "ball-1_lerobot__z0": 30,
+    "ball-1_lerobot__z1": 30,
+    "ball-1dot5_lerobot__z0": 30,
+    "ball-1dot5_lerobot__z1": 30,
+    "ball-2_lerobot__z0": 30,
+    "ball-2_lerobot__z1": 30,
+    "ball-3_lerobot__z0": 30,
+    "ball-3_lerobot__z1": 30,
+    "ball-4_lerobot__z0": 30,
+    "ball-4_lerobot__z1": 30,
+    "ball-7_lerobot__z0": 30,
+    "ball-7_lerobot__z1": 30,
+    "ball-9_lerobot__z0": 30,
+    "ball-9_lerobot__z1": 30
+  },
+  "episode_counts": {
+    "test": 80,
+    "train": 240
+  },
+  "chunk_counts": {
+    "train": 12726,
+    "test": 2146,
+    "ood": 0
+  },
+  "action_type": "joint_target",
+  "action_source_fields": [
+    "raw.commanded_target.joint_rad",
+    "raw.commanded_target.arm_sent"
+  ],
+  "ball_pre_return_margin_frames": 2,
+  "door_event_source": null,
+  "model_size_wh": [
+    320,
+    160
+  ],
+  "model_frames": 61,
+  "frame_stride": 1,
+  "padding": "min(start + stride*k, episode_length-1) for both video and target",
+  "batch_per_gpu": [
+    3,
+    8
+  ],
+  "curriculum_groups": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "fast_ball_precise_branch_fallbacks": [],
+  "heldout_environments": [],
+  "source_manifest": "/hai/scratch/cyzhou05/projects/TTT-Physics/repos/BWM-Adapt/data/real97_ball_target_20260909_v2",
+  "source_chunk_counts": {
+    "train": 6363,
+    "test": 2146,
+    "ood": 0
+  },
+  "source_dataset_cache_identity": {
+    "task": "ball",
+    "version": "20260909_v2",
+    "train_manifest_sha256": "81572f04426d25e8741f1c002c1080709693fcf7a2a0012fe1d4770f1e868ccb"
+  },
+  "physical_environment_ids": {
+    "ball-0_lerobot": 0,
+    "ball-1_lerobot": 1,
+    "ball-1dot5_lerobot": 2,
+    "ball-2_lerobot": 3,
+    "ball-3_lerobot": 4,
+    "ball-4_lerobot": 5,
+    "ball-7_lerobot": 6,
+    "ball-9_lerobot": 7
+  },
+  "physical_train_chunk_count": 6363,
+  "physical_environment_count": 8,
+  "virtual_environment_count": 16,
+  "latent_replicas_per_physical_environment": 2,
+  "physical_episode_counts": {
+    "test": 80,
+    "train": 240
+  },
+  "virtual_training_episode_count": 480,
+  "heldout_manifests": "unchanged_physical_environment_ids_use_alias_mapping_for_evaluation",
+  "group_key_semantics": "friction_mu_is_virtual_group_id_not_physical_friction"
+}

@@ -1,0 +1,14 @@
+{
+  "source": "/afs/ir/users/c/y/cyzhou05/TTT-Physics/datasets/mass-fric/libero_two_box_canonical_framewise_900eps_lerobot",
+  "camera": "observation.images.image",
+  "episodes": 900,
+  "environment_groups": 100,
+  "actions_per_environment": 9,
+  "real_frames": 60,
+  "training_frames": 61,
+  "tail_padding": "repeat_last",
+  "decoded_cache_bytes": 8263987200,
+  "seconds": 24.363160714507103,
+  "noise_and_timesteps_cached": false,
+  "action_or_context_embeddings_cached": false
+}

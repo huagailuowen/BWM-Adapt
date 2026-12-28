@@ -1,0 +1,602 @@
+[
+  {
+    "context_group_id": 0,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 0,
+    "physical_friction_mu": 0.002,
+    "shared_dynamics_group": 0
+  },
+  {
+    "context_group_id": 1,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 1,
+    "physical_friction_mu": 0.006363636363636364,
+    "shared_dynamics_group": 1
+  },
+  {
+    "context_group_id": 2,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 2,
+    "physical_friction_mu": 0.010727272727272728,
+    "shared_dynamics_group": 2
+  },
+  {
+    "context_group_id": 3,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 3,
+    "physical_friction_mu": 0.01509090909090909,
+    "shared_dynamics_group": 3
+  },
+  {
+    "context_group_id": 4,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 4,
+    "physical_friction_mu": 0.019454545454545454,
+    "shared_dynamics_group": 4
+  },
+  {
+    "context_group_id": 5,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 5,
+    "physical_friction_mu": 0.02381818181818182,
+    "shared_dynamics_group": 5
+  },
+  {
+    "context_group_id": 6,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 6,
+    "physical_friction_mu": 0.028181818181818183,
+    "shared_dynamics_group": 6
+  },
+  {
+    "context_group_id": 7,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 7,
+    "physical_friction_mu": 0.032545454545454544,
+    "shared_dynamics_group": 7
+  },
+  {
+    "context_group_id": 8,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 8,
+    "physical_friction_mu": 0.03690909090909091,
+    "shared_dynamics_group": 8
+  },
+  {
+    "context_group_id": 9,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 9,
+    "physical_friction_mu": 0.04127272727272727,
+    "shared_dynamics_group": 9
+  },
+  {
+    "context_group_id": 10,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 10,
+    "physical_friction_mu": 0.04563636363636364,
+    "shared_dynamics_group": 10
+  },
+  {
+    "context_group_id": 11,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 11,
+    "physical_friction_mu": 0.05,
+    "shared_dynamics_group": 11
+  },
+  {
+    "context_group_id": 12,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 12,
+    "physical_friction_mu": 0.05666666666666667,
+    "shared_dynamics_group": 12
+  },
+  {
+    "context_group_id": 13,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 13,
+    "physical_friction_mu": 0.06333333333333334,
+    "shared_dynamics_group": 13
+  },
+  {
+    "context_group_id": 14,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 14,
+    "physical_friction_mu": 0.07,
+    "shared_dynamics_group": 14
+  },
+  {
+    "context_group_id": 15,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 15,
+    "physical_friction_mu": 0.07666666666666666,
+    "shared_dynamics_group": 15
+  },
+  {
+    "context_group_id": 16,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 16,
+    "physical_friction_mu": 0.08333333333333334,
+    "shared_dynamics_group": 16
+  },
+  {
+    "context_group_id": 17,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 17,
+    "physical_friction_mu": 0.09,
+    "shared_dynamics_group": 17
+  },
+  {
+    "context_group_id": 18,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 18,
+    "physical_friction_mu": 0.09666666666666666,
+    "shared_dynamics_group": 18
+  },
+  {
+    "context_group_id": 19,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 19,
+    "physical_friction_mu": 0.10333333333333333,
+    "shared_dynamics_group": 19
+  },
+  {
+    "context_group_id": 20,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 20,
+    "physical_friction_mu": 0.11,
+    "shared_dynamics_group": 20
+  },
+  {
+    "context_group_id": 21,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 21,
+    "physical_friction_mu": 0.11666666666666667,
+    "shared_dynamics_group": 21
+  },
+  {
+    "context_group_id": 22,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 22,
+    "physical_friction_mu": 0.12333333333333334,
+    "shared_dynamics_group": 22
+  },
+  {
+    "context_group_id": 23,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 23,
+    "physical_friction_mu": 0.13,
+    "shared_dynamics_group": 23
+  },
+  {
+    "context_group_id": 24,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 24,
+    "physical_friction_mu": 0.13666666666666666,
+    "shared_dynamics_group": 24
+  },
+  {
+    "context_group_id": 25,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 25,
+    "physical_friction_mu": 0.1433333333333333,
+    "shared_dynamics_group": 25
+  },
+  {
+    "context_group_id": 26,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 26,
+    "physical_friction_mu": 0.15,
+    "shared_dynamics_group": 26
+  },
+  {
+    "context_group_id": 27,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 27,
+    "physical_friction_mu": 0.16666666666666666,
+    "shared_dynamics_group": 27
+  },
+  {
+    "context_group_id": 28,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 28,
+    "physical_friction_mu": 0.18333333333333335,
+    "shared_dynamics_group": 28
+  },
+  {
+    "context_group_id": 29,
+    "environment_ids": [
+      "env13_bg13_plus_kitchen_tiles_v2",
+      "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "env17_bg17_plus_kitchen_cliff_alternate",
+      "env19_bg19_plus_kitchen_tiles_alternate",
+      "env29_bg29_plus_kitchen_wood_color_alternate"
+    ],
+    "environment_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mu_index": 29,
+    "physical_friction_mu": 0.2,
+    "shared_dynamics_group": 29
+  }
+]

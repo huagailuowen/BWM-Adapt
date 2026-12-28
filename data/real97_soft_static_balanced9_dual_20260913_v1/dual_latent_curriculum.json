@@ -1,0 +1,332 @@
+{
+  "initial_model_only_steps": [
+    1,
+    300
+  ],
+  "initial_model_warmup_steps": 100,
+  "group_order": [
+    0,
+    4,
+    8,
+    13,
+    17,
+    10,
+    6,
+    2,
+    15,
+    9,
+    7,
+    11,
+    5,
+    12,
+    3,
+    14,
+    1,
+    16
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "start_step": 301,
+      "end_step": 1300,
+      "new_virtual_groups": [
+        0,
+        4,
+        8,
+        13,
+        17
+      ],
+      "new_groups": [
+        {
+          "virtual_group_id": 0,
+          "virtual_environment": "soft-1l__z0",
+          "physical_environment": "soft-1l",
+          "physical_environment_index": 0,
+          "physical_directory": "soft-1l_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 4,
+          "virtual_environment": "soft-4l__z0",
+          "physical_environment": "soft-4l",
+          "physical_environment_index": 2,
+          "physical_directory": "soft-4l_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 8,
+          "virtual_environment": "soft-7r__z0",
+          "physical_environment": "soft-7r",
+          "physical_environment_index": 4,
+          "physical_directory": "soft-7r_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 13,
+          "virtual_environment": "soft-2m__z1",
+          "physical_environment": "soft-2m",
+          "physical_environment_index": 6,
+          "physical_directory": "soft-2m_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 17,
+          "virtual_environment": "soft-8__z1",
+          "physical_environment": "soft-8",
+          "physical_environment_index": 8,
+          "physical_directory": "soft-8_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        }
+      ],
+      "active_virtual_groups": [
+        0,
+        4,
+        8,
+        13,
+        17
+      ],
+      "phases": [
+        "new_C_200_lr003",
+        "all_active_C_200_lr003",
+        "model_200_lr1e-5",
+        "all_active_C_200_lr003",
+        "model_200_lr1e-5"
+      ]
+    },
+    {
+      "round": 2,
+      "start_step": 1301,
+      "end_step": 2300,
+      "new_virtual_groups": [
+        10,
+        6,
+        2,
+        15,
+        9
+      ],
+      "new_groups": [
+        {
+          "virtual_group_id": 10,
+          "virtual_environment": "soft-5r__z0",
+          "physical_environment": "soft-5r",
+          "physical_environment_index": 5,
+          "physical_directory": "soft-5r_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 6,
+          "virtual_environment": "soft-1r__z0",
+          "physical_environment": "soft-1r",
+          "physical_environment_index": 3,
+          "physical_directory": "soft-1r_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 2,
+          "virtual_environment": "soft-2l__z0",
+          "physical_environment": "soft-2l",
+          "physical_environment_index": 1,
+          "physical_directory": "soft-2l_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 15,
+          "virtual_environment": "soft-6m__z1",
+          "physical_environment": "soft-6m",
+          "physical_environment_index": 7,
+          "physical_directory": "soft-6m_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 9,
+          "virtual_environment": "soft-7r__z1",
+          "physical_environment": "soft-7r",
+          "physical_environment_index": 4,
+          "physical_directory": "soft-7r_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        }
+      ],
+      "active_virtual_groups": [
+        0,
+        4,
+        8,
+        13,
+        17,
+        10,
+        6,
+        2,
+        15,
+        9
+      ],
+      "phases": [
+        "new_C_200_lr003",
+        "all_active_C_200_lr003",
+        "model_200_lr1e-5",
+        "all_active_C_200_lr003",
+        "model_200_lr1e-5"
+      ]
+    },
+    {
+      "round": 3,
+      "start_step": 2301,
+      "end_step": 3300,
+      "new_virtual_groups": [
+        7,
+        11,
+        5,
+        12,
+        3
+      ],
+      "new_groups": [
+        {
+          "virtual_group_id": 7,
+          "virtual_environment": "soft-1r__z1",
+          "physical_environment": "soft-1r",
+          "physical_environment_index": 3,
+          "physical_directory": "soft-1r_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 11,
+          "virtual_environment": "soft-5r__z1",
+          "physical_environment": "soft-5r",
+          "physical_environment_index": 5,
+          "physical_directory": "soft-5r_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 5,
+          "virtual_environment": "soft-4l__z1",
+          "physical_environment": "soft-4l",
+          "physical_environment_index": 2,
+          "physical_directory": "soft-4l_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 12,
+          "virtual_environment": "soft-2m__z0",
+          "physical_environment": "soft-2m",
+          "physical_environment_index": 6,
+          "physical_directory": "soft-2m_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 3,
+          "virtual_environment": "soft-2l__z1",
+          "physical_environment": "soft-2l",
+          "physical_environment_index": 1,
+          "physical_directory": "soft-2l_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        }
+      ],
+      "active_virtual_groups": [
+        0,
+        4,
+        8,
+        13,
+        17,
+        10,
+        6,
+        2,
+        15,
+        9,
+        7,
+        11,
+        5,
+        12,
+        3
+      ],
+      "phases": [
+        "new_C_200_lr003",
+        "all_active_C_200_lr003",
+        "model_200_lr1e-5",
+        "all_active_C_200_lr003",
+        "model_200_lr1e-5"
+      ]
+    },
+    {
+      "round": 4,
+      "start_step": 3301,
+      "end_step": 4300,
+      "new_virtual_groups": [
+        14,
+        1,
+        16
+      ],
+      "new_groups": [
+        {
+          "virtual_group_id": 14,
+          "virtual_environment": "soft-6m__z0",
+          "physical_environment": "soft-6m",
+          "physical_environment_index": 7,
+          "physical_directory": "soft-6m_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 1,
+          "virtual_environment": "soft-1l__z1",
+          "physical_environment": "soft-1l",
+          "physical_environment_index": 0,
+          "physical_directory": "soft-1l_lerobot",
+          "latent_replica": 1,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        },
+        {
+          "virtual_group_id": 16,
+          "virtual_environment": "soft-8__z0",
+          "physical_environment": "soft-8",
+          "physical_environment_index": 8,
+          "physical_directory": "soft-8_lerobot",
+          "latent_replica": 0,
+          "chunk_pool": "all_eligible_train_episodes_and_approved_starts"
+        }
+      ],
+      "active_virtual_groups": [
+        0,
+        4,
+        8,
+        13,
+        17,
+        10,
+        6,
+        2,
+        15,
+        9,
+        7,
+        11,
+        5,
+        12,
+        3,
+        14,
+        1,
+        16
+      ],
+      "phases": [
+        "new_C_200_lr003",
+        "all_active_C_200_lr003",
+        "model_200_lr1e-5",
+        "all_active_C_200_lr003",
+        "model_200_lr1e-5"
+      ]
+    }
+  ],
+  "iterative_start_step": 4301,
+  "last_step": 5500,
+  "small_pool_sampling": "group_slots_with_replacement_from_current_allowed_pool_only"
+}

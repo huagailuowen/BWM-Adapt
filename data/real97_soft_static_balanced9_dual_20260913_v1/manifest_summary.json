@@ -1,0 +1,152 @@
+{
+  "task": "soft",
+  "version": "soft_static_balanced9_dual_20260913_v1",
+  "dataset_base_path": "/afs/ir/users/c/y/cyzhou05/TTT-Physics/datasets_real/soft_pull_9_7_crop_512x256_static",
+  "data_contract_sha256": "8b74c7e0a91efdbf46a6a8c2082f07857dd4ab3fb0fd2c1c3c3769d6795c49c2",
+  "source_metadata_sha256": "b3d8b05f6aa3ed128f1e2a8b2841c64ebf1c559c229956707b7a4d6b4531936f",
+  "train_manifest_sha256": "86183b43f828df603d05dc6e3a4e1126732763ed87245c31afa1fb5af380c943",
+  "manifest_hashes": {
+    "train": "86183b43f828df603d05dc6e3a4e1126732763ed87245c31afa1fb5af380c943",
+    "physical_train": "16d826037b8a9757954b4bdb0a910a182879f9760c2400d48bc864d837ef9663",
+    "test": "34d3a6fb922bd07cf397ec78c3299f859d3ebc5226939c832b846f84f88d19e0",
+    "episode_split": "58a1e89922dcdda45d4ac196a9e11ce5db040f39eb636c49b20da195d2e05234"
+  },
+  "environment_ids": {
+    "soft-1l__z0": 0,
+    "soft-1l__z1": 1,
+    "soft-2l__z0": 2,
+    "soft-2l__z1": 3,
+    "soft-4l__z0": 4,
+    "soft-4l__z1": 5,
+    "soft-1r__z0": 6,
+    "soft-1r__z1": 7,
+    "soft-7r__z0": 8,
+    "soft-7r__z1": 9,
+    "soft-5r__z0": 10,
+    "soft-5r__z1": 11,
+    "soft-2m__z0": 12,
+    "soft-2m__z1": 13,
+    "soft-6m__z0": 14,
+    "soft-6m__z1": 15,
+    "soft-8__z0": 16,
+    "soft-8__z1": 17
+  },
+  "physical_environment_ids": {
+    "soft-1l_lerobot": 0,
+    "soft-2l_lerobot": 1,
+    "soft-4l_lerobot": 2,
+    "soft-1r_lerobot": 3,
+    "soft-7r_lerobot": 4,
+    "soft-5r_lerobot": 5,
+    "soft-2m_lerobot": 6,
+    "soft-6m_lerobot": 7,
+    "soft-8_lerobot": 8
+  },
+  "selected_physical_environments": [
+    "soft-1l",
+    "soft-2l",
+    "soft-4l",
+    "soft-1r",
+    "soft-7r",
+    "soft-5r",
+    "soft-2m",
+    "soft-6m",
+    "soft-8"
+  ],
+  "unassigned_environments": [
+    "soft-2r",
+    "soft-3l",
+    "soft-3m",
+    "soft-3r",
+    "soft-4r",
+    "soft-5l",
+    "soft-6l",
+    "soft-6r",
+    "soft-7l",
+    "soft-7m"
+  ],
+  "heldout_environments": [],
+  "physical_environment_count": 9,
+  "virtual_environment_count": 18,
+  "latent_replicas_per_physical_environment": 2,
+  "train_episodes_per_environment": {
+    "soft-1l__z0": 25,
+    "soft-1l__z1": 25,
+    "soft-2l__z0": 16,
+    "soft-2l__z1": 16,
+    "soft-4l__z0": 19,
+    "soft-4l__z1": 19,
+    "soft-1r__z0": 10,
+    "soft-1r__z1": 10,
+    "soft-7r__z0": 18,
+    "soft-7r__z1": 18,
+    "soft-5r__z0": 8,
+    "soft-5r__z1": 8,
+    "soft-2m__z0": 15,
+    "soft-2m__z1": 15,
+    "soft-6m__z0": 17,
+    "soft-6m__z1": 17,
+    "soft-8__z0": 18,
+    "soft-8__z1": 18
+  },
+  "physical_train_episodes_per_environment": {
+    "soft-1l": 25,
+    "soft-2l": 16,
+    "soft-4l": 19,
+    "soft-1r": 10,
+    "soft-7r": 18,
+    "soft-5r": 8,
+    "soft-2m": 15,
+    "soft-6m": 17,
+    "soft-8": 18
+  },
+  "episode_counts": {
+    "train": 146,
+    "test": 18
+  },
+  "virtual_training_episode_count": 292,
+  "chunk_counts": {
+    "train": 5360,
+    "physical_train": 2680,
+    "test": 277
+  },
+  "excluded_episodes": [
+    {
+      "environment": "soft-6m",
+      "episode_index": 10,
+      "reason": "approved_quality_exclusion"
+    }
+  ],
+  "source_dataset_cache_identity": {
+    "task": "soft",
+    "version": "soft_static_balanced9_dual_20260913_v1_physical",
+    "train_manifest_sha256": "16d826037b8a9757954b4bdb0a910a182879f9760c2400d48bc864d837ef9663"
+  },
+  "action_type": "eef_target",
+  "action_statistics_scope": "selected eligible training episodes only",
+  "model_size_wh": [
+    320,
+    160
+  ],
+  "model_frames": 33,
+  "frame_stride": 3,
+  "num_history_frames": 1,
+  "batch_per_gpu": [
+    5,
+    6
+  ],
+  "curriculum_groups": [
+    5,
+    5,
+    5,
+    3
+  ],
+  "counts": {
+    "physical_episodes": 165,
+    "eligible_train_episodes": 146,
+    "eligible_test_episodes": 18,
+    "physical_train_starts": 2680,
+    "physical_test_starts": 277,
+    "virtual_train_starts": 5360
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "codebase_version": "v2.1",
+  "robot_type": "panda",
+  "total_episodes": 20,
+  "total_frames": 2808,
+  "total_tasks": 4,
+  "total_videos": 20,
+  "total_chunks": 1,
+  "chunks_size": 1000,
+  "fps": 20,
+  "splits": {
+    "train": "0:20"
+  },
+  "data_path": "data/chunk-{episode_chunk:03d}/episode_{episode_index:06d}.parquet",
+  "video_path": "videos/chunk-{episode_chunk:03d}/{video_key}/episode_{episode_index:06d}.mp4",
+  "features": {
+    "observation.images.image": {
+      "dtype": "video",
+      "shape": [
+        3,
+        256,
+        512
+      ],
+      "names": [
+        "channel",
+        "height",
+        "width"
+      ],
+      "info": {
+        "video.height": 256,
+        "video.width": 512,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 20,
+        "video.channels": 3,
+        "has_audio": false
+      }
+    },
+    "observation.state": {
+      "dtype": "float32",
+      "shape": [
+        8
+      ],
+      "names": [
+        "state_0",
+        "state_1",
+        "state_2",
+        "state_3",
+        "state_4",
+        "state_5",
+        "state_6",
+        "state_7"
+      ]
+    },
+    "observation.eef_state": {
+      "dtype": "float32",
+      "shape": [
+        7
+      ],
+      "names": [
+        "x",
+        "y",
+        "z",
+        "qw",
+        "qx",
+        "qy",
+        "qz"
+      ]
+    },
+    "action": {
+      "dtype": "float32",
+      "shape": [
+        8
+      ],
+      "names": [
+        "target_x_m",
+        "target_y_m",
+        "target_z_m",
+        "target_qw",
+        "target_qx",
+        "target_qy",
+        "target_qz",
+        "target_gripper_width_m"
+      ]
+    },
+    "timestamp": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "frame_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "episode_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "coarse_task_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "task_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "coarse_quality_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "quality_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.action.O_T_EE": {
+      "dtype": "float64",
+      "shape": [
+        16
+      ],
+      "names": null
+    },
+    "raw.action.dq_rad_s": {
+      "dtype": "float64",
+      "shape": [
+        7
+      ],
+      "names": null
+    },
+    "raw.action.eef_position_base_m": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "names": null
+    },
+    "raw.action.eef_quaternion_wxyz": {
+      "dtype": "float64",
+      "shape": [
+        4
+      ],
+      "names": null
+    },
+    "raw.action.gripper_width_m": {
+      "dtype": "float64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.action.q_rad": {
+      "dtype": "float64",
+      "shape": [
+        7
+      ],
+      "names": null
+    },
+    "raw.commanded_target.arm_sent": {
+      "dtype": "bool",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.commanded_target.gripper_sent": {
+      "dtype": "bool",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.commanded_target.gripper_width_m": {
+      "dtype": "float64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.commanded_target.joint_rad": {
+      "dtype": "float64",
+      "shape": [
+        7
+      ],
+      "names": null
+    },
+    "raw.safety.armed": {
+      "dtype": "bool",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.safety.gripper_sync_active": {
+      "dtype": "bool",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.safety.release_sequence": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.state.O_T_EE": {
+      "dtype": "float64",
+      "shape": [
+        16
+      ],
+      "names": null
+    },
+    "raw.state.dq_rad_s": {
+      "dtype": "float64",
+      "shape": [
+        7
+      ],
+      "names": null
+    },
+    "raw.state.eef_position_base_m": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "names": null
+    },
+    "raw.state.eef_quaternion_wxyz": {
+      "dtype": "float64",
+      "shape": [
+        4
+      ],
+      "names": null
+    },
+    "raw.state.gripper_width_m": {
+      "dtype": "float64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.state.q_rad": {
+      "dtype": "float64",
+      "shape": [
+        7
+      ],
+      "names": null
+    },
+    "raw.target_action.fresh": {
+      "dtype": "bool",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.target_action.gello_state_calibrated": {
+      "dtype": "float64",
+      "shape": [
+        8
+      ],
+      "names": null
+    },
+    "raw.target_action.gello_state_raw": {
+      "dtype": "float64",
+      "shape": [
+        8
+      ],
+      "names": null
+    },
+    "raw.target_action.mapped_candidate_joint_rad": {
+      "dtype": "float64",
+      "shape": [
+        7
+      ],
+      "names": null
+    },
+    "raw.target_action.target_gripper_width_m": {
+      "dtype": "float64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.time.action_monotonic_ns": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.time.control_wall_ns": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.time.gello_age_ns": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.time.gello_monotonic_ns": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "raw.time.state_monotonic_ns": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    }
+  }
+}
